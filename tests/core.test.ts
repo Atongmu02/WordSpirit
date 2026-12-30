@@ -37,13 +37,16 @@ describe('WordSpirit Core Acceptance Suite', () => {
     const svc = await env.open();
     try {
       const dash = svc.getDashboard();
-      expect(dash.scenarios.length).toBeGreaterThanOrEqual(2);
+      expect(dash.scenarios.length).toBeGreaterThanOrEqual(3);
       const reading = dash.scenarios.find((s) => s.scenarioId === 'original-reading');
       const exam = dash.scenarios.find((s) => s.scenarioId === 'exam-core');
+      const cet4 = dash.scenarios.find((s) => s.scenarioId === 'cet4-core');
       expect(reading?.wordCount).toBe(60);
       expect(reading?.stageCount).toBe(2);
       expect(exam?.wordCount).toBe(60);
       expect(exam?.stageCount).toBe(2);
+      expect(cet4?.wordCount).toBeGreaterThan(4000);
+      expect(cet4?.stageCount).toBeGreaterThan(100);
 
       // Verify offline audio file resolves cleanly to a data URL
       const stage1Words = svc.db.getStageWords('original-reading', 1);

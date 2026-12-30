@@ -196,6 +196,13 @@ export class WordSpiritService {
     if (!rec) throw new Error(`Scenario not found: ${scenarioId}`);
 
     const stages = this.db.getStages(scenarioId);
+    const allWords = this.db.getAllScenarioWords(scenarioId);
+    const wordsByStage = new Map<number, typeof allWords>();
+    for (const w of allWords) {
+      const bucket = wordsByStage.get(w.stageIndex);
+      if (bucket) bucket.push(w);
+      else wordsByStage.set(w.stageIndex, [w]);
+    }
     const recMems = this.db.getCardMemoriesForScenario(scenarioId, 'recognition');
     const spellMems = this.db.getCardMemoriesForScenario(scenarioId, 'spelling');
 
@@ -214,7 +221,7 @@ export class WordSpiritService {
       spellingUnlockedStage: this.db.getStageProgress(scenarioId, 'spelling').unlockedStage,
       stages: stages.map((st) => ({
         ...st,
-        words: this.db.getStageWords(scenarioId, st.stageIndex).map((w) => ({
+        words: (wordsByStage.get(st.stageIndex) ?? []).map((w) => ({
           wordId: w.wordId,
           word: w.word,
           pos: w.pos,

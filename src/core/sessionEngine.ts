@@ -62,10 +62,31 @@ function pickDistractors(
   mode: 'meaning' | 'word',
   count = 3
 ): Array<{ value: string; label: string; revealWord: string; revealMeaning: string }> {
-  const others = pool.filter((w) => w.wordId !== target.wordId);
-  // Deterministic-ish shuffle seeded by word length + random
-  const shuffled = [...others].sort(() => Math.random() - 0.5).slice(0, count);
-  const options = [target, ...shuffled].map((w) =>
+  const picked: WordEntry[] = [];
+  const usedIds = new Set<string>([target.wordId]);
+  const n = pool.length;
+
+  // O(1) random sampling so 4,400+ word packs build sessions instantaneously
+  let guard = 0;
+  while (picked.length < count && usedIds.size < n && guard < count * 20) {
+    guard++;
+    const candidate = pool[Math.floor(Math.random() * n)];
+    if (candidate && !usedIds.has(candidate.wordId)) {
+      usedIds.add(candidate.wordId);
+      picked.push(candidate);
+    }
+  }
+  if (picked.length < count) {
+    for (const candidate of pool) {
+      if (picked.length >= count) break;
+      if (!usedIds.has(candidate.wordId)) {
+        usedIds.add(candidate.wordId);
+        picked.push(candidate);
+      }
+    }
+  }
+
+  const options = [target, ...picked].map((w) =>
     mode === 'meaning'
       ? {
           value: w.wordId,

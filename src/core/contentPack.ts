@@ -89,16 +89,24 @@ export function loadBundledPacks(db: WordSpiritDB, packsRootDir: string): Conten
   const imported: ContentPackManifest[] = [];
   for (const entry of fs.readdirSync(packsRootDir, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
-    const packJson = path.join(packsRootDir, entry.name, 'pack.json');
+    const packDir = path.join(packsRootDir, entry.name);
+    const packJson = path.join(packDir, 'pack.json');
+    const manifestJson = path.join(packDir, 'manifest.json');
     if (fs.existsSync(packJson)) {
       const existing = db.getContentPackRecord(entry.name);
-      const raw = fs.readFileSync(packJson, 'utf-8');
-      const parsed = JSON.parse(raw) as ContentPack;
-      if (!existing || existing.manifest.checksum !== parsed.manifest.checksum) {
-        imported.push(importPackFromFile(db, packJson));
-      } else {
-        // Refresh audio stats on disk
-        const audioStats = computeDirAudioSize(path.dirname(packJson));
+      // Fast path: check tiny manifest.json checksum first to avoid re-parsing multi-MB pack.json on startup
+      let diskChecksum: string | null = null;
+      if (fs.existsSync(manifestJson)) {
+        try {
+          const m = JSON.parse(fs.readFileSync(manifestJson, 'utf-8')) as ContentPackManifest;
+          diskChecksum = m.checksum || null;
+        } catch {
+          diskChecksum = null;
+        }
+      }
+
+      if (existing && diskChecksum && existing.manifest.checksum === diskChecksum) {
+        const audioStats = computeDirAudioSize(packDir);
         if (
           audioStats.available !== existing.manifest.audioAvailable ||
           audioStats.sizeBytes !== existing.manifest.audioSizeBytes
@@ -106,6 +114,8 @@ export function loadBundledPacks(db: WordSpiritDB, packsRootDir: string): Conten
           db.updatePackAudioStatus(entry.name, audioStats.available, audioStats.sizeBytes);
         }
         imported.push({ ...existing.manifest, ...audioStats });
+      } else {
+        imported.push(importPackFromFile(db, packJson));
       }
     }
   }

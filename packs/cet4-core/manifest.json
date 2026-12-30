@@ -1,0 +1,14 @@
+{
+  "packId": "pack-cet4-core",
+  "scenarioId": "cet4-core",
+  "scenarioName": "大学英语四级 · CET-4 完整词库",
+  "scenarioTagline": "收录 4405 个四级核心词，按每阶段 30 词分为 147 个渐进阶段",
+  "description": "导入自开源四级词库 mihu915/cet4_dict，涵盖英美双音标、精选双语例句、常见搭配与词形变化，完整适配 WordSpirit 双轨 FSRS 与阶段验收体系。",
+  "version": "1.0.0",
+  "createdAt": "2026-12-30T04:38:33.702Z",
+  "wordCount": 4405,
+  "stageCount": 147,
+  "checksum": "ffdc1394f30210f15a424866f2b33b018015e14003d62e682a233a88b24b4f40",
+  "audioAvailable": false,
+  "audioSizeBytes": 0
+}

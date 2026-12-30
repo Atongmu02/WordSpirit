@@ -361,8 +361,8 @@ export class WordSpiritDB {
               examples_json = excluded.examples_json,
               mnemonics_json = excluded.mnemonics_json,
               source_json = excluded.source_json,
-              confusables_json = excluded.confusables_json,
-              root_family_json = excluded.root_family_json,
+              confusables_json = COALESCE(excluded.confusables_json, words.confusables_json),
+              root_family_json = COALESCE(excluded.root_family_json, words.root_family_json),
               audio_us = COALESCE(excluded.audio_us, words.audio_us),
               audio_uk = COALESCE(excluded.audio_uk, words.audio_uk)`,
             [
