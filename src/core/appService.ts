@@ -361,6 +361,11 @@ export class WordSpiritService {
     return clearPackAudioCache(this.db, scenarioId);
   }
 
+  resetProgress(scenarioId: string, track?: Track): { ok: true } {
+    this.db.resetLearningProgress(scenarioId, track);
+    return { ok: true };
+  }
+
   close(): void {
     this.db.close();
   }

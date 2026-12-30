@@ -885,4 +885,51 @@ export class WordSpiritDB {
     const row = this.queryOne<{ cnt: number }>(`SELECT COUNT(*) AS cnt FROM flagged_examples`);
     return row ? Number(row.cnt) : 0;
   }
+
+  /**
+   * Resets learning progress for a scenario (either a single track or both tracks).
+   */
+  resetLearningProgress(scenarioId: string, track?: Track): void {
+    const now = new Date().toISOString();
+    const scenarioWords = this.getAllScenarioWords(scenarioId);
+    const wordIds = scenarioWords.map((w) => w.wordId);
+
+    this.db.run('BEGIN TRANSACTION');
+    try {
+      const tracksToReset: Track[] = track ? [track] : ['recognition', 'spelling'];
+
+      for (const t of tracksToReset) {
+        for (const wid of wordIds) {
+          this.execute(`DELETE FROM card_memory WHERE word_id = ? AND track = ?`, [wid, t]);
+          this.execute(`DELETE FROM review_logs WHERE word_id = ? AND track = ?`, [wid, t]);
+        }
+        this.execute(
+          `INSERT INTO stage_progress (scenario_id, track, unlocked_stage, updated_at)
+           VALUES (?, ?, 1, ?)
+           ON CONFLICT(scenario_id, track) DO UPDATE SET
+             unlocked_stage = 1,
+             updated_at = excluded.updated_at`,
+          [scenarioId, t, now]
+        );
+        this.execute(`DELETE FROM stage_tests WHERE scenario_id = ? AND track = ?`, [
+          scenarioId,
+          t,
+        ]);
+        this.execute(`DELETE FROM sessions WHERE scenario_id = ? AND track = ?`, [
+          scenarioId,
+          t,
+        ]);
+      }
+
+      if (!track) {
+        this.execute(`DELETE FROM coach_memory WHERE layer = 'daily'`);
+      }
+
+      this.db.run('COMMIT');
+      this.persist();
+    } catch (err) {
+      this.db.run('ROLLBACK');
+      throw err;
+    }
+  }
 }

@@ -65,6 +65,7 @@ export interface WordSpiritAPI {
   getCoachSpeechAudio(text: string): Promise<string | null>;
   importPackJson(rawJson: string): Promise<ContentPackManifest>;
   clearAudioCache(scenarioId: string): Promise<{ freedBytes: number }>;
+  resetProgress(scenarioId: string, track?: Track): Promise<{ ok: true }>;
   openExternalUrl(url: string): Promise<void>;
 }
 
@@ -105,6 +106,7 @@ export const api: WordSpiritAPI = {
   getCoachSpeechAudio: (text) => callApi('getCoachSpeechAudio', text),
   importPackJson: (rawJson) => callApi('importPackJson', rawJson),
   clearAudioCache: (scenarioId) => callApi('clearAudioCache', scenarioId),
+  resetProgress: (scenarioId, track) => callApi('resetProgress', scenarioId, track),
   openExternalUrl: async (url) => {
     window.open(url, '_blank', 'noopener,noreferrer');
   },

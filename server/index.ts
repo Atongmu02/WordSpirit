@@ -130,6 +130,8 @@ async function handleRpcMethod(
       );
     case 'clearAudioCache':
       return svc.clearAudioCache(String(args[0]));
+    case 'resetProgress':
+      return svc.resetProgress(String(args[0]), args[1] as never);
     default:
       throw new Error(`Unknown RPC method: ${method}`);
   }

@@ -1,5 +1,5 @@
-import React from 'react';
-import { ArrowRight, Award, BookOpen, PenTool, Sparkles } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowRight, Award, BookOpen, PenTool, RotateCcw, Sparkles } from 'lucide-react';
 import type { DashboardData, Track } from '../../core/types';
 
 interface HomeViewProps {
@@ -7,6 +7,7 @@ interface HomeViewProps {
   onSelectTrack: (track: Track) => void;
   onStartSession: (track: Track) => void;
   onStartStageTest: (track: Track, stageIndex: number) => void;
+  onResetProgress: (track?: Track) => Promise<void>;
   onGoLibrary: () => void;
 }
 
@@ -15,8 +16,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onSelectTrack,
   onStartSession,
   onStartStageTest,
+  onResetProgress,
   onGoLibrary,
 }) => {
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [resetting, setResetting] = useState(false);
+
   const activeTrack = dashboard.settings.activeTrack;
   const activeStats =
     activeTrack === 'spelling' ? dashboard.spelling : dashboard.recognition;
@@ -24,6 +29,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
     activeStats.currentStageTotal > 0
       ? Math.round((activeStats.currentStageIntroduced / activeStats.currentStageTotal) * 100)
       : 0;
+  const trackLabel = activeTrack === 'spelling' ? '带拼写轨道' : '认义轨道';
+
+  const handleConfirmReset = async (trackOnly: boolean) => {
+    setResetting(true);
+    try {
+      await onResetProgress(trackOnly ? activeTrack : undefined);
+      setConfirmOpen(false);
+    } finally {
+      setResetting(false);
+    }
+  };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
@@ -180,49 +196,107 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
           </div>
 
-          {/* Primary Action */}
+          {/* Primary Action + Reset Progress Button */}
           <div
             style={{
               marginTop: 24,
               display: 'flex',
               alignItems: 'center',
+              justifyContent: 'space-between',
               flexWrap: 'wrap',
               gap: 14,
             }}
           >
-            {activeStats.stageTestUnlocked ? (
-              <>
+            <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+              {activeStats.stageTestUnlocked ? (
+                <>
+                  <button
+                    type="button"
+                    className="btn-primary"
+                    onClick={() =>
+                      onStartStageTest(activeTrack, activeStats.unlockedStage)
+                    }
+                  >
+                    <Award size={18} />
+                    进入第 {activeStats.unlockedStage} 阶段验收测试
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    onClick={() => onStartSession(activeTrack)}
+                  >
+                    先继续日常复习与巩固
+                  </button>
+                </>
+              ) : (
                 <button
                   type="button"
                   className="btn-primary"
-                  onClick={() =>
-                    onStartStageTest(activeTrack, activeStats.unlockedStage)
-                  }
+                  onClick={() => onStartSession(activeTrack)}
                 >
-                  <Award size={18} />
-                  进入第 {activeStats.unlockedStage} 阶段验收测试
+                  <Sparkles size={17} />
+                  开始本次学习（{trackLabel}）
+                  <ArrowRight size={17} />
+                </button>
+              )}
+            </div>
+
+            <button
+              type="button"
+              className="btn-secondary"
+              disabled={resetting}
+              onClick={() => setConfirmOpen((v) => !v)}
+            >
+              <RotateCcw size={16} />
+              重置学习进度
+            </button>
+          </div>
+
+          {confirmOpen && (
+            <div
+              className="clue-box"
+              style={{
+                marginTop: 14,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: 12,
+              }}
+            >
+              <span>
+                确认清空「{dashboard.activeScenario.scenarioName}」的学习记录？（清空后无法恢复）
+              </span>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  style={{ padding: '7px 14px', borderColor: 'var(--warn)', color: 'var(--warn)' }}
+                  disabled={resetting}
+                  onClick={() => void handleConfirmReset(true)}
+                >
+                  仅重置{trackLabel}
                 </button>
                 <button
                   type="button"
                   className="btn-secondary"
-                  onClick={() => onStartSession(activeTrack)}
+                  style={{ padding: '7px 14px', borderColor: 'var(--err)', color: 'var(--err)' }}
+                  disabled={resetting}
+                  onClick={() => void handleConfirmReset(false)}
                 >
-                  先继续日常复习与巩固
+                  重置本场景双轨
                 </button>
-              </>
-            ) : (
-              <button
-                type="button"
-                className="btn-primary"
-                onClick={() => onStartSession(activeTrack)}
-              >
-                <Sparkles size={17} />
-                开始本次学习（
-                {activeTrack === 'spelling' ? '带拼写轨道' : '认义轨道'}）
-                <ArrowRight size={17} />
-              </button>
-            )}
-          </div>
+                <button
+                  type="button"
+                  className="icon-btn"
+                  disabled={resetting}
+                  onClick={() => setConfirmOpen(false)}
+                >
+                  取消
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

@@ -135,6 +135,20 @@ export const App: React.FC = () => {
     await loadDashboard();
   };
 
+  const handleResetProgress = async (track?: Track) => {
+    if (!dashboard) return;
+    await api.resetProgress(dashboard.activeScenario.scenarioId, track);
+    await loadDashboard();
+    pushSpirit({
+      action: 'idle',
+      tone: 'warm',
+      subtitle: '全新开始',
+      message: track
+        ? `已清空${track === 'spelling' ? '带拼写轨道' : '认义轨道'}的进度，轻装上阵重新开始吧！`
+        : '本场景的双轨学习进度已经清零啦，我们从第一阶段重新出发！',
+    });
+  };
+
   const handleSettingsSaved = async (_updated: UserSettings) => {
     await loadDashboard();
   };
@@ -226,6 +240,7 @@ export const App: React.FC = () => {
             onStartStageTest={(track, stageIdx) =>
               void handleStartStageTest(track, stageIdx)
             }
+            onResetProgress={handleResetProgress}
             onGoLibrary={() => setRoute('library')}
           />
         ) : route === 'session' && activeSession ? (

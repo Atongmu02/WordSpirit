@@ -349,4 +349,30 @@ describe('WordSpirit Core Acceptance Suite', () => {
       fs.rmSync(env.tmpDir, { recursive: true, force: true });
     }
   });
+
+  it('resets learning progress cleanly per-track or for the full scenario', async () => {
+    const env = createTempService();
+    const svc = await env.open();
+    try {
+      const target = svc.db.getStageWords('original-reading', 1)[0];
+      const recSess = svc.startSession('original-reading', 'recognition', { maxNewWords: 2 });
+      svc.markWordIntroduced(recSess.sessionId, target.wordId, 'recognition');
+      const spellSess = svc.startSession('original-reading', 'spelling', { maxNewWords: 2 });
+      svc.markWordIntroduced(spellSess.sessionId, target.wordId, 'spelling');
+      svc.db.setUnlockedStage('original-reading', 'recognition', 2);
+
+      // Reset ONLY recognition track -> spelling track must stay untouched!
+      svc.resetProgress('original-reading', 'recognition');
+      expect(svc.db.getCardMemory(target.wordId, 'recognition')).toBeNull();
+      expect(svc.db.getStageProgress('original-reading', 'recognition').unlockedStage).toBe(1);
+      expect(svc.db.getCardMemory(target.wordId, 'spelling')).not.toBeNull();
+
+      // Reset entire scenario -> both tracks cleared!
+      svc.resetProgress('original-reading');
+      expect(svc.db.getCardMemory(target.wordId, 'spelling')).toBeNull();
+    } finally {
+      svc.close();
+      fs.rmSync(env.tmpDir, { recursive: true, force: true });
+    }
+  });
 });
