@@ -92,7 +92,7 @@ const LIFT_LINES = [
 ];
 
 const STORAGE_POS_KEY = 'wordspirit:spirit-pos';
-const PET_SIZE = 152;
+const PET_SIZE = 180;
 const IDLE_SLEEP_MS = 75_000;
 
 interface SpiritPetProps {
@@ -117,10 +117,10 @@ function getDefaultPos(): { x: number; y: number } {
 }
 
 function clampPos(x: number, y: number): { x: number; y: number } {
-  if (typeof window === 'undefined') return { x, y };
+  if (typeof window === 'undefined') return { x: Math.round(x), y: Math.round(y) };
   return {
-    x: Math.min(Math.max(12, x), Math.max(12, window.innerWidth - PET_SIZE - 12)),
-    y: Math.min(Math.max(68, y), Math.max(68, window.innerHeight - PET_SIZE - 12)),
+    x: Math.round(Math.min(Math.max(12, x), Math.max(12, window.innerWidth - PET_SIZE - 12))),
+    y: Math.round(Math.min(Math.max(68, y), Math.max(68, window.innerHeight - PET_SIZE - 12))),
   };
 }
 
@@ -382,7 +382,8 @@ export const SpiritPet: React.FC<SpiritPetProps> = ({
     <div
       className="spirit-stage"
       style={{
-        transform: `translate3d(${pos.x}px, ${pos.y}px, 0)`,
+        left: `${Math.round(pos.x)}px`,
+        top: `${Math.round(pos.y)}px`,
       }}
       aria-label={`${spiritName} 陪伴精灵`}
     >

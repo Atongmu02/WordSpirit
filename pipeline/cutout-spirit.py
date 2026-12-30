@@ -6,7 +6,7 @@ for WordSpirit VPet-style transparent PNG sprites.
 import collections
 import sys
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageFilter
 
 
 def is_magenta_bg(r: int, g: int, b: int, strict: bool = True) -> bool:
@@ -17,7 +17,7 @@ def is_magenta_bg(r: int, g: int, b: int, strict: bool = True) -> bool:
     return r > 130 and b > 130 and g < 135 and (r - g) > 45 and (b - g) > 45
 
 
-def chroma_cutout(src_path: Path, dst_path: Path, max_size: int = 512) -> None:
+def chroma_cutout(src_path: Path, dst_path: Path, max_size: int = 1024) -> None:
     img = Image.open(src_path).convert("RGBA")
     w, h = img.size
     px = img.load()
@@ -114,7 +114,15 @@ def chroma_cutout(src_path: Path, dst_path: Path, max_size: int = 512) -> None:
         canvas.paste(img.crop((x0, y0, x1, y1)), (paste_x, paste_y))
         img = canvas
 
-    # 5. Downscale cleanly to crisp retina sprite size (512x512 max)
+    # 5. Subtle crisp lineart sharpening on RGB channels only (keeps alpha edge untouched)
+    r_ch, g_ch, b_ch, a_ch = img.split()
+    rgb = Image.merge("RGB", (r_ch, g_ch, b_ch)).filter(
+        ImageFilter.UnsharpMask(radius=1.0, percent=120, threshold=2)
+    )
+    sr, sg, sb = rgb.split()
+    img = Image.merge("RGBA", (sr, sg, sb, a_ch))
+
+    # 6. Keep full native HD resolution (only downscale if larger than max_size)
     if img.width > max_size or img.height > max_size:
         img = img.resize((max_size, max_size), Image.Resampling.LANCZOS)
 
