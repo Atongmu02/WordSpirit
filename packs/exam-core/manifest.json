@@ -1,0 +1,14 @@
+{
+  "packId": "pack-exam-core",
+  "scenarioId": "exam-core",
+  "scenarioName": "学术备考 · 雅思/托福/六级",
+  "scenarioTagline": "覆盖学术阅读与逻辑论证高频核心词",
+  "description": "词条选自开放科学教材与公共政策/经济语料，注重实证论证、因果逻辑与精确表述。",
+  "version": "1.0.0",
+  "createdAt": "2026-12-29T15:43:35.271Z",
+  "wordCount": 60,
+  "stageCount": 2,
+  "checksum": "61a9848c08a8bc798837c7a1f0494e6061856a0c46866286c09756fac24f9524",
+  "audioAvailable": true,
+  "audioSizeBytes": 17777172
+}

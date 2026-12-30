@@ -1,0 +1,348 @@
+import React, { useState } from 'react';
+import { Check, KeyRound, PlugZap, Shield } from 'lucide-react';
+import type { ContentPackManifest, UserSettings } from '../../core/types';
+import { api } from '../api';
+
+interface SettingsViewProps {
+  settings: UserSettings;
+  scenarios: ContentPackManifest[];
+  onSaved: (updated: UserSettings) => void;
+}
+
+export const SettingsView: React.FC<SettingsViewProps> = ({
+  settings,
+  scenarios,
+  onSaved,
+}) => {
+  const [form, setForm] = useState<UserSettings>({ ...settings });
+  const [apiKeyInput, setApiKeyInput] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [savedNotice, setSavedNotice] = useState<string | null>(null);
+  const [testResult, setTestResult] = useState<{ ok: boolean; message: string } | null>(null);
+  const [testing, setTesting] = useState(false);
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaving(true);
+    setSavedNotice(null);
+    try {
+      const payload: Partial<UserSettings> & { apiKey?: string | null } = {
+        ...form,
+      };
+      if (apiKeyInput.trim()) {
+        payload.apiKey = apiKeyInput.trim();
+      }
+      const updated = await api.saveSettings(payload);
+      setForm(updated);
+      setApiKeyInput('');
+      onSaved(updated);
+      setSavedNotice('设置已保存到本地。');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleClearKey = async () => {
+    const updated = await api.saveSettings({ apiKey: null });
+    setForm(updated);
+    onSaved(updated);
+    setSavedNotice('已从系统凭据存储中移除 API Key（离线学习功能不受影响）。');
+  };
+
+  const handleTestConnection = async () => {
+    setTesting(true);
+    setTestResult(null);
+    try {
+      const res = await api.testModelConnection({
+        llmBaseUrl: form.llmBaseUrl,
+        llmModel: form.llmModel,
+        apiKey: apiKeyInput.trim() || undefined,
+      });
+      setTestResult(res);
+    } finally {
+      setTesting(false);
+    }
+  };
+
+  return (
+    <form onSubmit={(e) => void handleSave(e)} style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+      <div>
+        <h1 className="page-title">偏好与本地模型设置</h1>
+        <p className="body-text" style={{ marginTop: 6 }}>
+          所有学习记录与内容包均保存在你的本机 SQLite 数据库中。不填写 API Key 也能完整离线学习、复习与参加阶段测试。
+        </p>
+      </div>
+
+      <section className="surface-card">
+        <h2 className="section-title">学习与发音</h2>
+
+        <div className="form-row">
+          <div>
+            <div className="form-label">当前学习场景</div>
+            <div className="form-help">决定首页默认进入的词库内容包</div>
+          </div>
+          <select
+            className="select-input"
+            value={form.activeScenarioId}
+            onChange={(e) => setForm({ ...form, activeScenarioId: e.target.value })}
+          >
+            {scenarios.map((s) => (
+              <option key={s.scenarioId} value={s.scenarioId}>
+                {s.scenarioName}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="form-row">
+          <div>
+            <div className="form-label">发音口音</div>
+            <div className="form-help">音标与语音保持一致，避免英音美音混用</div>
+          </div>
+          <select
+            className="select-input"
+            value={form.voiceAccent}
+            onChange={(e) =>
+              setForm({ ...form, voiceAccent: e.target.value as UserSettings['voiceAccent'] })
+            }
+          >
+            <option value="en-US">美式英语（en-US）</option>
+            <option value="en-GB">英式英语（en-GB）</option>
+          </select>
+        </div>
+
+        <div className="form-row">
+          <div>
+            <div className="form-label">每次会话新词数</div>
+            <div className="form-help">默认 20 词，约两次会话即可完成一个 30 词阶段</div>
+          </div>
+          <input
+            type="number"
+            min={5}
+            max={30}
+            className="text-input tabular-nums"
+            style={{ maxWidth: 140 }}
+            value={form.newWordsPerSession}
+            onChange={(e) =>
+              setForm({
+                ...form,
+                newWordsPerSession: Math.min(30, Math.max(5, Number(e.target.value) || 20)),
+              })
+            }
+          />
+        </div>
+
+        <div className="form-row">
+          <div>
+            <div className="form-label">每日学习目标（检验次数）</div>
+            <div className="form-help">仅作参考节奏，不做断签惩罚</div>
+          </div>
+          <input
+            type="number"
+            min={10}
+            max={150}
+            className="text-input tabular-nums"
+            style={{ maxWidth: 140 }}
+            value={form.dailyGoalWords}
+            onChange={(e) =>
+              setForm({
+                ...form,
+                dailyGoalWords: Math.min(150, Math.max(10, Number(e.target.value) || 30)),
+              })
+            }
+          />
+        </div>
+
+        <div className="form-row">
+          <div>
+            <div className="form-label">拼写提示强度</div>
+            <div className="form-help">控制拼写轨道阶梯提示的细腻程度</div>
+          </div>
+          <select
+            className="select-input"
+            value={form.spellingHintIntensity}
+            onChange={(e) =>
+              setForm({
+                ...form,
+                spellingHintIntensity: e.target.value as UserSettings['spellingHintIntensity'],
+              })
+            }
+          >
+            <option value="gentle">温和（读音 → 首字母 → 音节）</option>
+            <option value="standard">标准（按需阶梯展开）</option>
+            <option value="minimal">克制（仅出错后提供线索）</option>
+          </select>
+        </div>
+
+        <div className="form-row" style={{ borderBottom: 'none' }}>
+          <div>
+            <div className="form-label">全局静音</div>
+            <div className="form-help">静音时自动显示音标，不播放单词与教练语音</div>
+          </div>
+          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
+            <input
+              type="checkbox"
+              checked={form.muted}
+              onChange={(e) => setForm({ ...form, muted: e.target.checked })}
+            />
+            <span>静音所有朗读</span>
+          </label>
+        </div>
+      </section>
+
+      <section className="surface-card">
+        <h2 className="section-title">教练人设与陪伴风格</h2>
+
+        <div className="form-row">
+          <div>
+            <div className="form-label">教练称呼</div>
+            <div className="form-help">陪伴式固定人设，默认「林屿」</div>
+          </div>
+          <input
+            type="text"
+            className="text-input"
+            style={{ maxWidth: 220 }}
+            value={form.coachName}
+            onChange={(e) => setForm({ ...form, coachName: e.target.value })}
+          />
+        </div>
+
+        <div className="form-row" style={{ borderBottom: 'none' }}>
+          <div>
+            <div className="form-label">反馈节奏强度</div>
+            <div className="form-help">可随时调安静或关闭教练，绝不干扰卡片节奏</div>
+          </div>
+          <select
+            className="select-input"
+            value={form.coachIntensity}
+            onChange={(e) =>
+              setForm({
+                ...form,
+                coachIntensity: e.target.value as UserSettings['coachIntensity'],
+              })
+            }
+          >
+            <option value="warm">温暖陪伴（重点时刻给予具体鼓励）</option>
+            <option value="balanced">平衡克制（推荐：平时安静，突破时热烈）</option>
+            <option value="quiet">极简确认（仅展示关键间隔收益）</option>
+            <option value="off">关闭教练话术（纯卡片与 FSRS 模式）</option>
+          </select>
+        </div>
+      </section>
+
+      <section className="surface-card">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <Shield size={18} color="var(--accent)" />
+          <h2 className="section-title">模型接口与本地凭据（OpenAI 兼容）</h2>
+        </div>
+        <p className="muted-sm" style={{ marginTop: 6 }}>
+          用于生成故事化会话结算与深度教练回应；支持 OpenAI、DeepSeek、Moonshot、Gemini 兼容接口或本地 Ollama。API Key 使用本地 AES-256-GCM 加密保存在 <code>data/</code> 目录（也支持环境变量 <code>OPENAI_API_KEY</code>），调用模型时仅发送精简状态快照。
+        </p>
+
+        <div className="form-row">
+          <div>
+            <div className="form-label">API Base URL</div>
+            <div className="form-help">例如 https://api.openai.com/v1 或 https://api.deepseek.com/v1</div>
+          </div>
+          <input
+            type="url"
+            className="text-input"
+            value={form.llmBaseUrl}
+            onChange={(e) => setForm({ ...form, llmBaseUrl: e.target.value })}
+          />
+        </div>
+
+        <div className="form-row">
+          <div>
+            <div className="form-label">模型名称</div>
+            <div className="form-help">例如 gpt-4o-mini、deepseek-chat、gemini-2.5-flash</div>
+          </div>
+          <input
+            type="text"
+            className="text-input"
+            value={form.llmModel}
+            onChange={(e) => setForm({ ...form, llmModel: e.target.value })}
+          />
+        </div>
+
+        <div className="form-row">
+          <div>
+            <div className="form-label">API Key</div>
+            <div className="form-help">
+              {form.hasApiKey
+                ? '已加密保存在本地凭据文件中（留空则保持不变）'
+                : '尚未配置（离线模板模式已启用）'}
+            </div>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <input
+              type="password"
+              className="text-input"
+              placeholder={form.hasApiKey ? '••••••••••••••••（输入新 Key 覆盖）' : 'sk-...'}
+              value={apiKeyInput}
+              onChange={(e) => setApiKeyInput(e.target.value)}
+            />
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className="btn-secondary"
+                style={{ padding: '7px 14px' }}
+                disabled={testing}
+                onClick={() => void handleTestConnection()}
+              >
+                <PlugZap size={15} />
+                {testing ? '测试中…' : '测试连接'}
+              </button>
+              {form.hasApiKey && (
+                <button
+                  type="button"
+                  className="icon-btn"
+                  onClick={() => void handleClearKey()}
+                >
+                  <KeyRound size={14} /> 清除已存 Key
+                </button>
+              )}
+            </div>
+            {testResult && (
+              <div
+                className="muted-sm"
+                style={{ color: testResult.ok ? 'var(--ok)' : 'var(--err)' }}
+              >
+                {testResult.message}
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="form-row" style={{ borderBottom: 'none' }}>
+          <div>
+            <div className="form-label">教练结算在线朗读（可选）</div>
+            <div className="form-help">失败自动降级为纯文字显示，不影响卡片本地发音</div>
+          </div>
+          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
+            <input
+              type="checkbox"
+              checked={form.enableOnlineCoachTts}
+              onChange={(e) =>
+                setForm({ ...form, enableOnlineCoachTts: e.target.checked })
+              }
+            />
+            <span>启用在线教练总结 TTS</span>
+          </label>
+        </div>
+      </section>
+
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+        <button type="submit" className="btn-primary" disabled={saving}>
+          <Check size={17} />
+          {saving ? '保存中…' : '保存全部设置'}
+        </button>
+        {savedNotice && (
+          <span className="muted-sm" style={{ color: 'var(--ok)', fontWeight: 500 }}>
+            {savedNotice}
+          </span>
+        )}
+      </div>
+    </form>
+  );
+};

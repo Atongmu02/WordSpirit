@@ -1,0 +1,14 @@
+{
+  "packId": "pack-original-reading",
+  "scenarioId": "original-reading",
+  "scenarioName": "原版阅读 · 文学与非虚构",
+  "scenarioTagline": "从叙事散文到深度思辨，读懂英文原版书的真实表达",
+  "description": "词条从公版文学经典与非虚构开放语料中提炼，按叙事与思辨难度带分级。每个词附带可折叠的真实出处原句。",
+  "version": "1.0.0",
+  "createdAt": "2026-12-29T15:43:31.671Z",
+  "wordCount": 60,
+  "stageCount": 2,
+  "checksum": "613baa73261a60a3c5f5e61da050ee344641054c0b1040407f6ccbbc7a0ba37b",
+  "audioAvailable": true,
+  "audioSizeBytes": 16198180
+}

@@ -1,0 +1,12 @@
+/node_modules/
+/dist/
+/data/
+/.dev-data/
+.env
+.env.local
+*.sqlite
+*.sqlite.tmp
+packs/*/audio/*.wav
+packs/*/audio/*.mp3
+packs/*/audio/_tts_batch.json
+.DS_Store

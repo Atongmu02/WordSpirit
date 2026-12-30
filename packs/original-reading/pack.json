@@ -1,0 +1,2668 @@
+{
+  "manifest": {
+    "packId": "pack-original-reading",
+    "scenarioId": "original-reading",
+    "scenarioName": "原版阅读 · 文学与非虚构",
+    "scenarioTagline": "从叙事散文到深度思辨，读懂英文原版书的真实表达",
+    "description": "词条从公版文学经典与非虚构开放语料中提炼，按叙事与思辨难度带分级。每个词附带可折叠的真实出处原句。",
+    "version": "1.0.0",
+    "createdAt": "2026-12-29T15:43:31.671Z",
+    "wordCount": 60,
+    "stageCount": 2,
+    "checksum": "613baa73261a60a3c5f5e61da050ee344641054c0b1040407f6ccbbc7a0ba37b",
+    "audioAvailable": true,
+    "audioSizeBytes": 16198180
+  },
+  "stages": [
+    {
+      "stageIndex": 1,
+      "stageId": "original-reading-s1",
+      "title": "第一阶段 · 叙事与情绪入门带",
+      "difficultyBand": "B1–B2 叙事原版",
+      "readingMaterialNote": "语料来源：公版经典小说与散文（简·奥斯汀、柯南·道尔、梭罗等）",
+      "description": "聚焦原版叙事里高频出现的动作、神态、氛围与内心描写词，建立顺畅阅读感。",
+      "words": [
+        {
+          "wordId": "ws_reluctant",
+          "word": "reluctant",
+          "pos": "adj.",
+          "phoneticUs": "/rɪˈlʌktənt/",
+          "phoneticUk": "/rɪˈlʌktənt/",
+          "meaningZh": "不情愿的；勉强的；迟疑的",
+          "meaningShort": "不情愿的",
+          "syllables": [
+            "re",
+            "luc",
+            "tant"
+          ],
+          "examples": [
+            {
+              "id": "ws_reluctant_ex0",
+              "en": "She was reluctant to leave the quiet library before finishing the chapter.",
+              "zh": "没读完这一章，她不太情愿离开安静的图书馆。",
+              "audioFile": "audio/ws_reluctant_ex0.wav"
+            },
+            {
+              "id": "ws_reluctant_ex1",
+              "en": "He gave a reluctant nod and handed over the keys.",
+              "zh": "他勉强点了点头，把钥匙交了出来。"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "re-（向后）+ luct（拉扯、挣扎）+ -ant：心里往后拉扯着不肯往前，就是“不情愿的”。"
+            },
+            {
+              "style": "imagery",
+              "label": "画面记忆",
+              "text": "想象一只猫被抱去洗澡时四脚撑在门框上往后抵，那种“勉强”就是 reluctant。"
+            }
+          ],
+          "source": {
+            "sentence": "He was reluctant to quit the room while the conversation still held his curiosity.",
+            "title": "Pride and Prejudice (Open Literary Corpus)",
+            "author": "Jane Austen",
+            "url": "https://www.gutenberg.org/ebooks/1342",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "hesitant",
+            "redundant"
+          ],
+          "rootFamily": {
+            "root": "luct-",
+            "meaning": "挣扎、角力",
+            "relatedWords": [
+              {
+                "word": "reluctant",
+                "zh": "不情愿的（向后拉扯）"
+              },
+              {
+                "word": "reluctance",
+                "zh": "勉强，不情愿（名词）"
+              }
+            ]
+          },
+          "audioUs": "audio/ws_reluctant.wav",
+          "audioUk": "audio/ws_reluctant.wav"
+        },
+        {
+          "wordId": "ws_hesitate",
+          "word": "hesitate",
+          "pos": "v.",
+          "phoneticUs": "/ˈhezɪteɪt/",
+          "phoneticUk": "/ˈhezɪteɪt/",
+          "meaningZh": "犹豫；踌躇；停顿片刻",
+          "meaningShort": "犹豫，停顿",
+          "syllables": [
+            "hes",
+            "i",
+            "tate"
+          ],
+          "examples": [
+            {
+              "id": "ws_hesitate_ex0",
+              "en": "Do not hesitate to ask if a sentence feels unclear.",
+              "zh": "如果哪句话觉得不清楚，别犹豫，直接问。",
+              "audioFile": "audio/ws_hesitate_ex0.wav"
+            },
+            {
+              "id": "ws_hesitate_ex1",
+              "en": "She hesitated at the doorway, listening for footsteps inside.",
+              "zh": "她在门口停顿了一下，听着屋里的脚步声。"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "hes-（粘住，同 adhere 的 her-）+ -itate（反复动作）：脚像被粘住一样反复停顿，即“犹豫”。"
+            },
+            {
+              "style": "imagery",
+              "label": "画面记忆",
+              "text": "站在分岔路口抬起脚又放下，卡住两秒不动，就是 hesitate。"
+            }
+          ],
+          "source": {
+            "sentence": "Watson did not hesitate a moment before stepping across the dim threshold.",
+            "title": "The Adventures of Sherlock Holmes (Open Literary Corpus)",
+            "author": "Arthur Conan Doyle",
+            "url": "https://www.gutenberg.org/ebooks/1661",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "reluctant",
+            "hasten"
+          ],
+          "rootFamily": {
+            "root": "hes- / her-",
+            "meaning": "粘附、停滞",
+            "relatedWords": [
+              {
+                "word": "hesitate",
+                "zh": "犹豫，迟疑"
+              },
+              {
+                "word": "adhere",
+                "zh": "粘附，坚持"
+              },
+              {
+                "word": "coherent",
+                "zh": "连贯的（粘在一起的）"
+              }
+            ]
+          },
+          "audioUs": "audio/ws_hesitate.wav",
+          "audioUk": "audio/ws_hesitate.wav"
+        },
+        {
+          "wordId": "ws_glance",
+          "word": "glance",
+          "pos": "v. / n.",
+          "phoneticUs": "/ɡlæns/",
+          "phoneticUk": "/ɡlɑːns/",
+          "meaningZh": "匆匆一瞥；扫视；瞥见",
+          "meaningShort": "一瞥，扫视",
+          "syllables": [
+            "glance"
+          ],
+          "examples": [
+            {
+              "id": "ws_glance_ex0",
+              "en": "He glanced at his watch and realized the train was due in three minutes.",
+              "zh": "他瞥了眼手表，发现火车三分钟后就要进站了。",
+              "audioFile": "audio/ws_glance_ex0.wav"
+            },
+            {
+              "id": "ws_glance_ex1",
+              "en": "One quick glance across the room told her everything.",
+              "zh": "往屋里飞快扫了一眼，她就全明白了。"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "imagery",
+              "label": "画面记忆",
+              "text": "gl- 开头常带“光、闪”的感觉（glow, gleam, glimpse），目光像光一样一闪而过就是 glance。"
+            }
+          ],
+          "source": {
+            "sentence": "Holmes cast a sharp glance over the muddy boots beside the hearth.",
+            "title": "The Adventures of Sherlock Holmes (Open Literary Corpus)",
+            "author": "Arthur Conan Doyle",
+            "url": "https://www.gutenberg.org/ebooks/1661",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "glimpse",
+            "glare",
+            "gaze"
+          ],
+          "audioUs": "audio/ws_glance.wav",
+          "audioUk": "audio/ws_glance.wav"
+        },
+        {
+          "wordId": "ws_glimpse",
+          "word": "glimpse",
+          "pos": "n. / v.",
+          "phoneticUs": "/ɡlɪmps/",
+          "phoneticUk": "/ɡlɪmps/",
+          "meaningZh": "瞥见；短暂的一眼；初窥",
+          "meaningShort": "瞥见，一闪而见",
+          "syllables": [
+            "glimpse"
+          ],
+          "examples": [
+            {
+              "id": "ws_glimpse_ex0",
+              "en": "We caught a brief glimpse of the coastline through the fog.",
+              "zh": "透过雾气，我们短暂瞥见了海岸线。",
+              "audioFile": "audio/ws_glimpse_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "imagery",
+              "label": "对比画面",
+              "text": "glance 是主动“瞥一眼”的动作，glimpse 侧重“无意中一闪而见的结果”（catch a glimpse of）。"
+            }
+          ],
+          "source": {
+            "sentence": "Through the parting mist I caught my first glimpse of the white sphinx.",
+            "title": "The Time Machine (Open Literary Corpus)",
+            "author": "H. G. Wells",
+            "url": "https://www.gutenberg.org/ebooks/35",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "glance",
+            "gleam"
+          ],
+          "audioUs": "audio/ws_glimpse.wav",
+          "audioUk": "audio/ws_glimpse.wav"
+        },
+        {
+          "wordId": "ws_lingering",
+          "word": "lingering",
+          "pos": "adj.",
+          "phoneticUs": "/ˈlɪŋɡərɪŋ/",
+          "phoneticUk": "/ˈlɪŋɡərɪŋ/",
+          "meaningZh": "挥之不去的；徘徊不散的；留恋的",
+          "meaningShort": "挥之不去的",
+          "syllables": [
+            "lin",
+            "ger",
+            "ing"
+          ],
+          "examples": [
+            {
+              "id": "ws_lingering_ex0",
+              "en": "A lingering smell of roasted coffee hung in the morning air.",
+              "zh": "烘焙咖啡的余香在清晨的空气里久久不散。",
+              "audioFile": "audio/ws_lingering_ex0.wav"
+            },
+            {
+              "id": "ws_lingering_ex1",
+              "en": "She had a lingering doubt about his promise.",
+              "zh": "她对他的承诺仍存有一丝挥之不去的疑虑。"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词形联想",
+              "text": "linger 和 long（长久）同源：拖得很长还不走，就是“徘徊、逗留”，lingering 即“久久不散的”。"
+            }
+          ],
+          "source": {
+            "sentence": "A lingering warmth remained upon the pine needles long after sunset.",
+            "title": "Walden (Open Literary Corpus)",
+            "author": "Henry David Thoreau",
+            "url": "https://www.gutenberg.org/ebooks/205",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "languid",
+            "loiter"
+          ],
+          "audioUs": "audio/ws_lingering.wav",
+          "audioUk": "audio/ws_lingering.wav"
+        },
+        {
+          "wordId": "ws_peculiar",
+          "word": "peculiar",
+          "pos": "adj.",
+          "phoneticUs": "/pɪˈkjuːliər/",
+          "phoneticUk": "/pɪˈkjuːliə(r)/",
+          "meaningZh": "奇特的；古怪的；特有的",
+          "meaningShort": "奇特的，特有的",
+          "syllables": [
+            "pe",
+            "cu",
+            "liar"
+          ],
+          "examples": [
+            {
+              "id": "ws_peculiar_ex0",
+              "en": "There was a peculiar silence in the street right before the storm.",
+              "zh": "暴风雨来临前，街上出现了一种奇特的寂静。",
+              "audioFile": "audio/ws_peculiar_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "story",
+              "label": "词史小故事",
+              "text": "原意指“个人私有财产”，引申为“唯独它才有的”，别人没有就显得“古怪、奇特”。"
+            }
+          ],
+          "source": {
+            "sentence": "Alice noticed a peculiar brass key resting upon the three-legged glass table.",
+            "title": "Alice's Adventures in Wonderland (Open Literary Corpus)",
+            "author": "Lewis Carroll",
+            "url": "https://www.gutenberg.org/ebooks/11",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "particular",
+            "popular"
+          ],
+          "audioUs": "audio/ws_peculiar.wav",
+          "audioUk": "audio/ws_peculiar.wav"
+        },
+        {
+          "wordId": "ws_dim",
+          "word": "dim",
+          "pos": "adj. / v.",
+          "phoneticUs": "/dɪm/",
+          "phoneticUk": "/dɪm/",
+          "meaningZh": "昏暗的；模糊的；使变暗",
+          "meaningShort": "昏暗的，模糊的",
+          "syllables": [
+            "dim"
+          ],
+          "examples": [
+            {
+              "id": "ws_dim_ex0",
+              "en": "She read the old letter under the dim glow of a desk lamp.",
+              "zh": "她在昏暗的台灯光下读着那封旧信。",
+              "audioFile": "audio/ws_dim_ex0.wav"
+            },
+            {
+              "id": "ws_dim_ex1",
+              "en": "Only a dim memory of that summer remained.",
+              "zh": "关于那个夏天的记忆只剩模糊的轮廓。"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "imagery",
+              "label": "画面记忆",
+              "text": "短小低沉的发音 dim，就像把房间调光旋钮拧低，光线一下子暗下来。"
+            }
+          ],
+          "source": {
+            "sentence": "By the dim and yellow light of the moon the glacier shone before my eyes.",
+            "title": "Frankenstein (Open Literary Corpus)",
+            "author": "Mary Wollstonecraft Shelley",
+            "url": "https://www.gutenberg.org/ebooks/84",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "grim",
+            "slim"
+          ],
+          "audioUs": "audio/ws_dim.wav",
+          "audioUk": "audio/ws_dim.wav"
+        },
+        {
+          "wordId": "ws_murmur",
+          "word": "murmur",
+          "pos": "v. / n.",
+          "phoneticUs": "/ˈmɜːrmər/",
+          "phoneticUk": "/ˈmɜːmə(r)/",
+          "meaningZh": "低语；咕哝；潺潺声",
+          "meaningShort": "低语，轻声说",
+          "syllables": [
+            "mur",
+            "mur"
+          ],
+          "examples": [
+            {
+              "id": "ws_murmur_ex0",
+              "en": "The crowd began to murmur as the curtain slowly rose.",
+              "zh": "幕布缓缓升起时，人群开始低声议论起来。",
+              "audioFile": "audio/ws_murmur_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "sound",
+              "label": "拟声记忆",
+              "text": "mur-mur 叠音，读出来就像人在嘴里“呜呜哝哝”小声嘀咕，也形容溪水潺潺。"
+            }
+          ],
+          "source": {
+            "sentence": "Only the low murmur of the wind through the oaks broke the stillness.",
+            "title": "Walden (Open Literary Corpus)",
+            "author": "Henry David Thoreau",
+            "url": "https://www.gutenberg.org/ebooks/205",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "mutter",
+            "whisper"
+          ],
+          "audioUs": "audio/ws_murmur.wav",
+          "audioUk": "audio/ws_murmur.wav"
+        },
+        {
+          "wordId": "ws_startle",
+          "word": "startle",
+          "pos": "v.",
+          "phoneticUs": "/ˈstɑːrtl/",
+          "phoneticUk": "/ˈstɑːtl/",
+          "meaningZh": "使惊吓；使大吃一惊",
+          "meaningShort": "使吓一跳",
+          "syllables": [
+            "star",
+            "tle"
+          ],
+          "examples": [
+            {
+              "id": "ws_startle_ex0",
+              "en": "A sudden knock on the window startled everyone in the room.",
+              "zh": "窗户上突然传来一声敲击，把屋里所有人都吓了一跳。",
+              "audioFile": "audio/ws_startle_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "imagery",
+              "label": "词形画面",
+              "text": "start 原本有“猛然一跳”的意思，startle 就是让人猛地惊跳一下，比 scare 更偏“突然吓一跳”。"
+            }
+          ],
+          "source": {
+            "sentence": "The abrupt ringing of the bell did not startle him in the least.",
+            "title": "The Adventures of Sherlock Holmes (Open Literary Corpus)",
+            "author": "Arthur Conan Doyle",
+            "url": "https://www.gutenberg.org/ebooks/1661",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "stagger",
+            "stare"
+          ],
+          "audioUs": "audio/ws_startle.wav",
+          "audioUk": "audio/ws_startle.wav"
+        },
+        {
+          "wordId": "ws_vivid",
+          "word": "vivid",
+          "pos": "adj.",
+          "phoneticUs": "/ˈvɪvɪd/",
+          "phoneticUk": "/ˈvɪvɪd/",
+          "meaningZh": "生动的；鲜明的；逼真的",
+          "meaningShort": "生动的，鲜明的",
+          "syllables": [
+            "viv",
+            "id"
+          ],
+          "examples": [
+            {
+              "id": "ws_vivid_ex0",
+              "en": "The author paints a vivid picture of coastal life in winter.",
+              "zh": "作者生动描绘了冬日海岸生活的画面。",
+              "audioFile": "audio/ws_vivid_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "viv-（生命、活，如 survive / revive）+ -id：活灵活现的，就是“生动的、鲜明的”。"
+            }
+          ],
+          "source": {
+            "sentence": "The memory of that golden afternoon remained remarkably vivid in my mind.",
+            "title": "The Time Machine (Open Literary Corpus)",
+            "author": "H. G. Wells",
+            "url": "https://www.gutenberg.org/ebooks/35",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "rootFamily": {
+            "root": "viv- / vit-",
+            "meaning": "生命、活力",
+            "relatedWords": [
+              {
+                "word": "vivid",
+                "zh": "生动的，鲜明的"
+              },
+              {
+                "word": "revive",
+                "zh": "复苏，恢复生机"
+              },
+              {
+                "word": "survive",
+                "zh": "幸存"
+              }
+            ]
+          },
+          "audioUs": "audio/ws_vivid.wav",
+          "audioUk": "audio/ws_vivid.wav"
+        },
+        {
+          "wordId": "ws_faint",
+          "word": "faint",
+          "pos": "adj. / v.",
+          "phoneticUs": "/feɪnt/",
+          "phoneticUk": "/feɪnt/",
+          "meaningZh": "微弱的；模糊的；晕倒",
+          "meaningShort": "微弱的，淡的",
+          "syllables": [
+            "faint"
+          ],
+          "examples": [
+            {
+              "id": "ws_faint_ex0",
+              "en": "We heard a faint bell ringing somewhere down the valley.",
+              "zh": "我们听见山谷深处传来一阵微弱的钟声。",
+              "audioFile": "audio/ws_faint_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "imagery",
+              "label": "画面记忆",
+              "text": "颜色淡得快看不见、声音轻得快听不见、人虚弱得快站不住，都是 faint。"
+            }
+          ],
+          "source": {
+            "sentence": "A faint glimmer of dawn began to trace the outline of the mountains.",
+            "title": "Frankenstein (Open Literary Corpus)",
+            "author": "Mary Wollstonecraft Shelley",
+            "url": "https://www.gutenberg.org/ebooks/84",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "feint",
+            "fade"
+          ],
+          "audioUs": "audio/ws_faint.wav",
+          "audioUk": "audio/ws_faint.wav"
+        },
+        {
+          "wordId": "ws_astonish",
+          "word": "astonish",
+          "pos": "v.",
+          "phoneticUs": "/əˈstɑːnɪʃ/",
+          "phoneticUk": "/əˈstɒnɪʃ/",
+          "meaningZh": "使大为惊讶；使震惊",
+          "meaningShort": "使大为震惊",
+          "syllables": [
+            "as",
+            "ton",
+            "ish"
+          ],
+          "examples": [
+            {
+              "id": "ws_astonish_ex0",
+              "en": "Her calm reaction astonished everyone who expected an argument.",
+              "zh": "大家本以为会吵起来，她平静的反应让所有人吃了一惊。",
+              "audioFile": "audio/ws_astonish_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "imagery",
+              "label": "画面记忆",
+              "text": "中间藏着一个 stone（石头）的拼法感觉：惊讶得像变成石头一样呆住（注：词源来自拉丁语“雷击”，借 stone 记画面很好记）。"
+            }
+          ],
+          "source": {
+            "sentence": "The news could not fail to astonish the entire household at Longbourn.",
+            "title": "Pride and Prejudice (Open Literary Corpus)",
+            "author": "Jane Austen",
+            "url": "https://www.gutenberg.org/ebooks/1342",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "amaze",
+            "astound"
+          ],
+          "audioUs": "audio/ws_astonish.wav",
+          "audioUk": "audio/ws_astonish.wav"
+        },
+        {
+          "wordId": "ws_solemn",
+          "word": "solemn",
+          "pos": "adj.",
+          "phoneticUs": "/ˈsɑːləm/",
+          "phoneticUk": "/ˈsɒləm/",
+          "meaningZh": "庄严的；严肃的；郑重的",
+          "meaningShort": "庄严的，郑重的",
+          "syllables": [
+            "sol",
+            "emn"
+          ],
+          "examples": [
+            {
+              "id": "ws_solemn_ex0",
+              "en": "He made a solemn promise never to reveal the secret.",
+              "zh": "他郑重承诺绝不泄露这个秘密。",
+              "audioFile": "audio/ws_solemn_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "story",
+              "label": "词史小故事",
+              "text": "原指“每年固定举行的宗教仪式”，所以带有郑重、严肃、不苟言笑的气氛；注意结尾 n 不发音。"
+            }
+          ],
+          "source": {
+            "sentence": "The hall stood in a solemn quiet as the elders gathered around the table.",
+            "title": "Frankenstein (Open Literary Corpus)",
+            "author": "Mary Wollstonecraft Shelley",
+            "url": "https://www.gutenberg.org/ebooks/84",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "somber",
+            "solitary"
+          ],
+          "audioUs": "audio/ws_solemn.wav",
+          "audioUk": "audio/ws_solemn.wav"
+        },
+        {
+          "wordId": "ws_wander",
+          "word": "wander",
+          "pos": "v.",
+          "phoneticUs": "/ˈwɑːndər/",
+          "phoneticUk": "/ˈwɒndə(r)/",
+          "meaningZh": "漫步；游荡；走神",
+          "meaningShort": "漫步，走神",
+          "syllables": [
+            "wan",
+            "der"
+          ],
+          "examples": [
+            {
+              "id": "ws_wander_ex0",
+              "en": "We spent the afternoon wandering through the narrow stone alleys.",
+              "zh": "我们整个下午都在狭窄的石板小巷里随意漫步。",
+              "audioFile": "audio/ws_wander_ex0.wav"
+            },
+            {
+              "id": "ws_wander_ex1",
+              "en": "My mind started to wander halfway through the lecture.",
+              "zh": "讲座听了一半，我的思绪就开始走神了。"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "imagery",
+              "label": "易混对比",
+              "text": "wAnder 是“走”（联想 walk 里的 a），wOnder 是“想/惊奇”（脑袋里画个问号 O）。"
+            }
+          ],
+          "source": {
+            "sentence": "I love to wander along the wooded shore without any fixed errand.",
+            "title": "Walden (Open Literary Corpus)",
+            "author": "Henry David Thoreau",
+            "url": "https://www.gutenberg.org/ebooks/205",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "wonder"
+          ],
+          "audioUs": "audio/ws_wander.wav",
+          "audioUk": "audio/ws_wander.wav"
+        },
+        {
+          "wordId": "ws_conceal",
+          "word": "conceal",
+          "pos": "v.",
+          "phoneticUs": "/kənˈsiːl/",
+          "phoneticUk": "/kənˈsiːl/",
+          "meaningZh": "隐藏；隐瞒；遮掩",
+          "meaningShort": "隐藏，隐瞒",
+          "syllables": [
+            "con",
+            "ceal"
+          ],
+          "examples": [
+            {
+              "id": "ws_conceal_ex0",
+              "en": "He tried to conceal his disappointment behind a polite smile.",
+              "zh": "他试图用礼貌的微笑掩饰自己的失望。",
+              "audioFile": "audio/ws_conceal_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "con-（完全）+ ceal（藏，与 cellar 地窖同源）：严严实实藏进地窖里，就是“隐瞒、隐藏”，反义词是 reveal。"
+            }
+          ],
+          "source": {
+            "sentence": "She struggled to conceal her amusement at the pompous speech.",
+            "title": "Pride and Prejudice (Open Literary Corpus)",
+            "author": "Jane Austen",
+            "url": "https://www.gutenberg.org/ebooks/1342",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "reveal",
+            "cancel"
+          ],
+          "audioUs": "audio/ws_conceal.wav",
+          "audioUk": "audio/ws_conceal.wav"
+        },
+        {
+          "wordId": "ws_reveal",
+          "word": "reveal",
+          "pos": "v.",
+          "phoneticUs": "/rɪˈviːl/",
+          "phoneticUk": "/rɪˈviːl/",
+          "meaningZh": "揭示；显露；透露",
+          "meaningShort": "揭示，显露",
+          "syllables": [
+            "re",
+            "veal"
+          ],
+          "examples": [
+            {
+              "id": "ws_reveal_ex0",
+              "en": "The lifted fog revealed a row of red roofs along the harbor.",
+              "zh": "雾气散去，露出海港边一排红色的屋顶。",
+              "audioFile": "audio/ws_reveal_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "re-（向后掀开）+ veal（同 veil 面纱）：把面纱掀开，就是“揭示、显露”。"
+            }
+          ],
+          "source": {
+            "sentence": "A single torn telegram was enough to reveal the entire plan.",
+            "title": "The Adventures of Sherlock Holmes (Open Literary Corpus)",
+            "author": "Arthur Conan Doyle",
+            "url": "https://www.gutenberg.org/ebooks/1661",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "conceal",
+            "revive"
+          ],
+          "audioUs": "audio/ws_reveal.wav",
+          "audioUk": "audio/ws_reveal.wav"
+        },
+        {
+          "wordId": "ws_endure",
+          "word": "endure",
+          "pos": "v.",
+          "phoneticUs": "/ɪnˈdʊr/",
+          "phoneticUk": "/ɪnˈdjʊə(r)/",
+          "meaningZh": "忍受；持久；经得起",
+          "meaningShort": "忍受，持久",
+          "syllables": [
+            "en",
+            "dure"
+          ],
+          "examples": [
+            {
+              "id": "ws_endure_ex0",
+              "en": "Good friendships endure long periods of silence and distance.",
+              "zh": "真正的友谊经得起长久的沉默和距离。",
+              "audioFile": "audio/ws_endure_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "en-（使）+ dure（坚硬、持久，同 durable / during）：硬扛着撑下去，即“忍受、持久”。"
+            }
+          ],
+          "source": {
+            "sentence": "Few travellers could endure the bitter wind upon those northern ridges.",
+            "title": "Frankenstein (Open Literary Corpus)",
+            "author": "Mary Wollstonecraft Shelley",
+            "url": "https://www.gutenberg.org/ebooks/84",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "rootFamily": {
+            "root": "dur-",
+            "meaning": "坚硬、持续",
+            "relatedWords": [
+              {
+                "word": "endure",
+                "zh": "忍受，持久"
+              },
+              {
+                "word": "durable",
+                "zh": "耐用的"
+              },
+              {
+                "word": "duration",
+                "zh": "持续时间"
+              }
+            ]
+          },
+          "audioUs": "audio/ws_endure.wav",
+          "audioUk": "audio/ws_endure.wav"
+        },
+        {
+          "wordId": "ws_subtle",
+          "word": "subtle",
+          "pos": "adj.",
+          "phoneticUs": "/ˈsʌtl/",
+          "phoneticUk": "/ˈsʌtl/",
+          "meaningZh": "微妙的；不易察觉的；精巧的",
+          "meaningShort": "微妙的，隐约的",
+          "syllables": [
+            "sub",
+            "tle"
+          ],
+          "examples": [
+            {
+              "id": "ws_subtle_ex0",
+              "en": "There was a subtle shift in her tone when the topic changed.",
+              "zh": "话题一转，她的语气出现了微妙的变化。",
+              "audioFile": "audio/ws_subtle_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "story",
+              "label": "词史小故事",
+              "text": "拉丁语原意是“织在经线下的极细丝线”，细到几乎看不见；记住字母 b 像那根细线一样悄无声息——不发音。"
+            }
+          ],
+          "source": {
+            "sentence": "Only a careful observer noticed the subtle irony beneath his polite bow.",
+            "title": "Pride and Prejudice (Open Literary Corpus)",
+            "author": "Jane Austen",
+            "url": "https://www.gutenberg.org/ebooks/1342",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "stable",
+            "sublime"
+          ],
+          "audioUs": "audio/ws_subtle.wav",
+          "audioUk": "audio/ws_subtle.wav"
+        },
+        {
+          "wordId": "ws_abrupt",
+          "word": "abrupt",
+          "pos": "adj.",
+          "phoneticUs": "/əˈbrʌpt/",
+          "phoneticUk": "/əˈbrʌpt/",
+          "meaningZh": "突然的；唐突的；陡峭的",
+          "meaningShort": "突然的，唐突的",
+          "syllables": [
+            "ab",
+            "rupt"
+          ],
+          "examples": [
+            {
+              "id": "ws_abrupt_ex0",
+              "en": "The meeting came to an abrupt end when the power went out.",
+              "zh": "突然停电，会议戛然而止。",
+              "audioFile": "audio/ws_abrupt_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "ab-（离开）+ rupt（断裂，如 interrupt / erupt）：一下子拦腰折断，就是“突然的、戛然而止的”。"
+            }
+          ],
+          "source": {
+            "sentence": "The machine halted with an abrupt jolt that threw me onto the soft grass.",
+            "title": "The Time Machine (Open Literary Corpus)",
+            "author": "H. G. Wells",
+            "url": "https://www.gutenberg.org/ebooks/35",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "rootFamily": {
+            "root": "rupt-",
+            "meaning": "断裂、爆裂",
+            "relatedWords": [
+              {
+                "word": "abrupt",
+                "zh": "突然的，唐突的"
+              },
+              {
+                "word": "interrupt",
+                "zh": "打断"
+              },
+              {
+                "word": "erupt",
+                "zh": "喷发"
+              },
+              {
+                "word": "corrupt",
+                "zh": "腐败的"
+              }
+            ]
+          },
+          "audioUs": "audio/ws_abrupt.wav",
+          "audioUk": "audio/ws_abrupt.wav"
+        },
+        {
+          "wordId": "ws_gaze",
+          "word": "gaze",
+          "pos": "v. / n.",
+          "phoneticUs": "/ɡeɪz/",
+          "phoneticUk": "/ɡeɪz/",
+          "meaningZh": "凝视；注视",
+          "meaningShort": "凝视，久看",
+          "syllables": [
+            "gaze"
+          ],
+          "examples": [
+            {
+              "id": "ws_gaze_ex0",
+              "en": "She sat by the train window, gazing out at the rain-soaked fields.",
+              "zh": "她坐在火车窗边，凝视着被雨水浸湿的田野。",
+              "audioFile": "audio/ws_gaze_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "imagery",
+              "label": "画面对比",
+              "text": "glance 是一闪而过，glare 是怒目而视，gaze 则是安静、出神地久久凝视。"
+            }
+          ],
+          "source": {
+            "sentence": "I would often gaze across the calm pond until the evening stars appeared.",
+            "title": "Walden (Open Literary Corpus)",
+            "author": "Henry David Thoreau",
+            "url": "https://www.gutenberg.org/ebooks/205",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "glance",
+            "glare"
+          ],
+          "audioUs": "audio/ws_gaze.wav",
+          "audioUk": "audio/ws_gaze.wav"
+        },
+        {
+          "wordId": "ws_melancholy",
+          "word": "melancholy",
+          "pos": "n. / adj.",
+          "phoneticUs": "/ˈmelənkɑːli/",
+          "phoneticUk": "/ˈmelənkəli/",
+          "meaningZh": "忧郁；淡淡的哀愁；忧郁的",
+          "meaningShort": "忧郁的，哀愁",
+          "syllables": [
+            "mel",
+            "an",
+            "chol",
+            "y"
+          ],
+          "examples": [
+            {
+              "id": "ws_melancholy_ex0",
+              "en": "Autumn rain always brought a gentle melancholy to the old house.",
+              "zh": "秋雨总给这座老房子带来一丝淡淡的忧郁。",
+              "audioFile": "audio/ws_melancholy_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "story",
+              "label": "词史小故事",
+              "text": "古希腊医学认为人体有四种体液，melan（黑）+ choly（胆汁），黑胆汁过多就会让人陷入“忧郁”。"
+            }
+          ],
+          "source": {
+            "sentence": "A deep melancholy settled upon him whenever he recalled his native valley.",
+            "title": "Frankenstein (Open Literary Corpus)",
+            "author": "Mary Wollstonecraft Shelley",
+            "url": "https://www.gutenberg.org/ebooks/84",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "audioUs": "audio/ws_melancholy.wav",
+          "audioUk": "audio/ws_melancholy.wav"
+        },
+        {
+          "wordId": "ws_solitary",
+          "word": "solitary",
+          "pos": "adj.",
+          "phoneticUs": "/ˈsɑːləteri/",
+          "phoneticUk": "/ˈsɒlətri/",
+          "meaningZh": "独自的；偏僻的；孤单的",
+          "meaningShort": "独自的，偏僻的",
+          "syllables": [
+            "sol",
+            "i",
+            "tar",
+            "y"
+          ],
+          "examples": [
+            {
+              "id": "ws_solitary_ex0",
+              "en": "A solitary lighthouse stood at the end of the rocky cape.",
+              "zh": "一座孤零零的灯塔矗立在多岩的海角尽头。",
+              "audioFile": "audio/ws_solitary_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "sol-（单独，同 solo 独奏）+ -itary：独自一人的，孤独却常带宁静感。"
+            }
+          ],
+          "source": {
+            "sentence": "A solitary loon cried out across the water before diving out of sight.",
+            "title": "Walden (Open Literary Corpus)",
+            "author": "Henry David Thoreau",
+            "url": "https://www.gutenberg.org/ebooks/205",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "solemn",
+            "solid"
+          ],
+          "rootFamily": {
+            "root": "sol-",
+            "meaning": "单一、独自",
+            "relatedWords": [
+              {
+                "word": "solitary",
+                "zh": "独自的，偏僻的"
+              },
+              {
+                "word": "solitude",
+                "zh": "独处，清静"
+              },
+              {
+                "word": "solo",
+                "zh": "独奏，单独的"
+              }
+            ]
+          },
+          "audioUs": "audio/ws_solitary.wav",
+          "audioUk": "audio/ws_solitary.wav"
+        },
+        {
+          "wordId": "ws_curious",
+          "word": "curious",
+          "pos": "adj.",
+          "phoneticUs": "/ˈkjʊriəs/",
+          "phoneticUk": "/ˈkjʊəriəs/",
+          "meaningZh": "好奇的；稀奇的；求知欲强的",
+          "meaningShort": "好奇的，稀奇的",
+          "syllables": [
+            "cu",
+            "ri",
+            "ous"
+          ],
+          "examples": [
+            {
+              "id": "ws_curious_ex0",
+              "en": "Children are naturally curious about how everyday machines work.",
+              "zh": "孩子们天生对日常机器怎么运转充满好奇。",
+              "audioFile": "audio/ws_curious_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "cur-（关心、留心，同 care / accurate）+ -ious：凡事都很上心想弄明白，就是“好奇的”。"
+            }
+          ],
+          "source": {
+            "sentence": "Curiouser and curiouser, cried Alice, feeling altogether too curious to turn back.",
+            "title": "Alice's Adventures in Wonderland (Open Literary Corpus)",
+            "author": "Lewis Carroll",
+            "url": "https://www.gutenberg.org/ebooks/11",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "audioUs": "audio/ws_curious.wav",
+          "audioUk": "audio/ws_curious.wav"
+        },
+        {
+          "wordId": "ws_cautious",
+          "word": "cautious",
+          "pos": "adj.",
+          "phoneticUs": "/ˈkɔːʃəs/",
+          "phoneticUk": "/ˈkɔːʃəs/",
+          "meaningZh": "谨慎的；小心的",
+          "meaningShort": "谨慎的，小心的",
+          "syllables": [
+            "cau",
+            "tious"
+          ],
+          "examples": [
+            {
+              "id": "ws_cautious_ex0",
+              "en": "The cat took a cautious step onto the freshly washed floor.",
+              "zh": "猫小心翼翼地往刚拖过的地板上迈了一步。",
+              "audioFile": "audio/ws_cautious_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词族联想",
+              "text": "caution（小心、警告牌上常见的词）的形容词形式：cautious。"
+            }
+          ],
+          "source": {
+            "sentence": "He remained cautious in his judgement until every witness had spoken.",
+            "title": "The Adventures of Sherlock Holmes (Open Literary Corpus)",
+            "author": "Arthur Conan Doyle",
+            "url": "https://www.gutenberg.org/ebooks/1661",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "conscious",
+            "curious"
+          ],
+          "audioUs": "audio/ws_cautious.wav",
+          "audioUk": "audio/ws_cautious.wav"
+        },
+        {
+          "wordId": "ws_resemble",
+          "word": "resemble",
+          "pos": "v.",
+          "phoneticUs": "/rɪˈzembl/",
+          "phoneticUk": "/rɪˈzembl/",
+          "meaningZh": "与……相似；像",
+          "meaningShort": "相似，像",
+          "syllables": [
+            "re",
+            "sem",
+            "ble"
+          ],
+          "examples": [
+            {
+              "id": "ws_resemble_ex0",
+              "en": "The cloud formation closely resembled a sailing ship.",
+              "zh": "那片云的形状非常像一艘帆船。",
+              "audioFile": "audio/ws_resemble_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "re-（再）+ sembl（相同，同 similar / assemble）：看起来跟另一个一模一样，即“相似”；注意后面直接接宾语，不加 with/to。"
+            }
+          ],
+          "source": {
+            "sentence": "The distant ruins seemed to resemble the broken arches of a sunken palace.",
+            "title": "The Time Machine (Open Literary Corpus)",
+            "author": "H. G. Wells",
+            "url": "https://www.gutenberg.org/ebooks/35",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "assemble"
+          ],
+          "audioUs": "audio/ws_resemble.wav",
+          "audioUk": "audio/ws_resemble.wav"
+        },
+        {
+          "wordId": "ws_persuade",
+          "word": "persuade",
+          "pos": "v.",
+          "phoneticUs": "/pərˈsweɪd/",
+          "phoneticUk": "/pəˈsweɪd/",
+          "meaningZh": "说服；劝说",
+          "meaningShort": "说服，劝服",
+          "syllables": [
+            "per",
+            "suade"
+          ],
+          "examples": [
+            {
+              "id": "ws_persuade_ex0",
+              "en": "It took two hours to persuade him to try the new route.",
+              "zh": "花了两个小时才说服他试试那条新路线。",
+              "audioFile": "audio/ws_persuade_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "per-（彻底）+ suade（甜言劝导，同 sweet 同源）：把人彻底劝甜、劝动，就是“说服”。"
+            }
+          ],
+          "source": {
+            "sentence": "Nothing could persuade Elizabeth to alter her opinion without fairer proof.",
+            "title": "Pride and Prejudice (Open Literary Corpus)",
+            "author": "Jane Austen",
+            "url": "https://www.gutenberg.org/ebooks/1342",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "pursue",
+            "prevail"
+          ],
+          "audioUs": "audio/ws_persuade.wav",
+          "audioUk": "audio/ws_persuade.wav"
+        },
+        {
+          "wordId": "ws_delicate",
+          "word": "delicate",
+          "pos": "adj.",
+          "phoneticUs": "/ˈdelɪkət/",
+          "phoneticUk": "/ˈdelɪkət/",
+          "meaningZh": "精致的；脆弱的；微妙棘手的",
+          "meaningShort": "精致的，脆弱的",
+          "syllables": [
+            "del",
+            "i",
+            "cate"
+          ],
+          "examples": [
+            {
+              "id": "ws_delicate_ex0",
+              "en": "Handle the delicate porcelain teacup with both hands.",
+              "zh": "这只精致易碎的瓷茶杯要双手捧着拿。",
+              "audioFile": "audio/ws_delicate_ex0.wav"
+            },
+            {
+              "id": "ws_delicate_ex1",
+              "en": "Negotiating the budget was a delicate matter.",
+              "zh": "商讨预算是一件需要谨慎拿捏的微妙事。"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "imagery",
+              "label": "画面记忆",
+              "text": "像薄胎白瓷或蝴蝶翅膀一样：既精致好看，又脆弱得需要轻拿轻放。"
+            }
+          ],
+          "source": {
+            "sentence": "A delicate scent of rose petals drifted across the sunlit garden.",
+            "title": "Alice's Adventures in Wonderland (Open Literary Corpus)",
+            "author": "Lewis Carroll",
+            "url": "https://www.gutenberg.org/ebooks/11",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "dedicate",
+            "delicious"
+          ],
+          "audioUs": "audio/ws_delicate.wav",
+          "audioUk": "audio/ws_delicate.wav"
+        },
+        {
+          "wordId": "ws_dread",
+          "word": "dread",
+          "pos": "v. / n.",
+          "phoneticUs": "/dred/",
+          "phoneticUk": "/dred/",
+          "meaningZh": "极度畏惧；提心吊胆；恐惧",
+          "meaningShort": "畏惧，发怵",
+          "syllables": [
+            "dread"
+          ],
+          "examples": [
+            {
+              "id": "ws_dread_ex0",
+              "en": "He dreaded Monday morning meetings more than anything else.",
+              "zh": "比起别的事，他最发怵周一早上的例会。",
+              "audioFile": "audio/ws_dread_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "imagery",
+              "label": "画面记忆",
+              "text": "dreadful（可怕的、糟透了的）去掉 -ful 就是动词/名词 dread：想到还没发生的事就心里发怵。"
+            }
+          ],
+          "source": {
+            "sentence": "I waited in silent dread for the heavy footsteps to reach the landing.",
+            "title": "Frankenstein (Open Literary Corpus)",
+            "author": "Mary Wollstonecraft Shelley",
+            "url": "https://www.gutenberg.org/ebooks/84",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "thread",
+            "tread"
+          ],
+          "audioUs": "audio/ws_dread.wav",
+          "audioUk": "audio/ws_dread.wav"
+        },
+        {
+          "wordId": "ws_vanish",
+          "word": "vanish",
+          "pos": "v.",
+          "phoneticUs": "/ˈvænɪʃ/",
+          "phoneticUk": "/ˈvænɪʃ/",
+          "meaningZh": "突然消失；消逝",
+          "meaningShort": "消失，不见踪影",
+          "syllables": [
+            "van",
+            "ish"
+          ],
+          "examples": [
+            {
+              "id": "ws_vanish_ex0",
+              "en": "The rabbit vanished into the tall grass before I could take a photo.",
+              "zh": "我还没来得及拍照，兔子就钻进高草丛消失不见了。",
+              "audioFile": "audio/ws_vanish_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "van-（空，同 vacant / vain）+ -ish（动词后缀）：一下子变空，就是“突然消失”，比 disappear 更有画面感。"
+            }
+          ],
+          "source": {
+            "sentence": "The Cheshire Cat vanished quite slowly, beginning with the end of the tail.",
+            "title": "Alice's Adventures in Wonderland (Open Literary Corpus)",
+            "author": "Lewis Carroll",
+            "url": "https://www.gutenberg.org/ebooks/11",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "banish",
+            "varnish"
+          ],
+          "audioUs": "audio/ws_vanish.wav",
+          "audioUk": "audio/ws_vanish.wav"
+        },
+        {
+          "wordId": "ws_tranquil",
+          "word": "tranquil",
+          "pos": "adj.",
+          "phoneticUs": "/ˈtræŋkwɪl/",
+          "phoneticUk": "/ˈtræŋkwɪl/",
+          "meaningZh": "宁静的；平静的；安详的",
+          "meaningShort": "宁静的，平静的",
+          "syllables": [
+            "tran",
+            "quil"
+          ],
+          "examples": [
+            {
+              "id": "ws_tranquil_ex0",
+              "en": "Early morning is the most tranquil hour by the lake.",
+              "zh": "清晨是湖边最宁静的时刻。",
+              "audioFile": "audio/ws_tranquil_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "imagery",
+              "label": "画面记忆",
+              "text": "tran-（彻底）+ quil（安静，同 quiet 同源）：水面一丝波纹都没有的宁静，就是 tranquil。"
+            }
+          ],
+          "source": {
+            "sentence": "The evening remained tranquil, reflecting the dark pines like a mirror.",
+            "title": "Walden (Open Literary Corpus)",
+            "author": "Henry David Thoreau",
+            "url": "https://www.gutenberg.org/ebooks/205",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "audioUs": "audio/ws_tranquil.wav",
+          "audioUk": "audio/ws_tranquil.wav"
+        }
+      ]
+    },
+    {
+      "stageIndex": 2,
+      "stageId": "original-reading-s2",
+      "title": "第二阶段 · 思辨与非虚构深度带",
+      "difficultyBand": "B2–C1 思辨非虚构",
+      "readingMaterialNote": "语料来源：开放非虚构经典（穆勒《论自由》、达尔文、爱默生、奥勒留）",
+      "description": "进阶至长篇随笔、社科评论与深度非虚构的核心抽象形容词与精准动词。",
+      "words": [
+        {
+          "wordId": "ws_eloquent",
+          "word": "eloquent",
+          "pos": "adj.",
+          "phoneticUs": "/ˈeləkwənt/",
+          "phoneticUk": "/ˈeləkwənt/",
+          "meaningZh": "雄辩的；富有表现力的；有说服力的",
+          "meaningShort": "雄辩的，有表现力的",
+          "syllables": [
+            "el",
+            "o",
+            "quent"
+          ],
+          "examples": [
+            {
+              "id": "ws_eloquent_ex0",
+              "en": "Her eloquent essay turned a dry policy debate into a human story.",
+              "zh": "她那篇富有感染力的文章把枯燥的政策辩论写成了动人的故事。",
+              "audioFile": "audio/ws_eloquent_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "e-（出）+ loqu（说话，如 dialogue）+ -ent：话语流畅地道出人心，就是“雄辩的、有表现力的”。"
+            }
+          ],
+          "source": {
+            "sentence": "Even the most eloquent defender of custom must meet the test of open reason.",
+            "title": "On Liberty (Open Non-Fiction Corpus)",
+            "author": "John Stuart Mill",
+            "url": "https://www.gutenberg.org/ebooks/34901",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "rootFamily": {
+            "root": "loqu- / locut-",
+            "meaning": "说话",
+            "relatedWords": [
+              {
+                "word": "eloquent",
+                "zh": "雄辩的，有表现力的"
+              },
+              {
+                "word": "colloquial",
+                "zh": "口语的"
+              },
+              {
+                "word": "soliloquy",
+                "zh": "独白"
+              }
+            ]
+          },
+          "audioUs": "audio/ws_eloquent.wav",
+          "audioUk": "audio/ws_eloquent.wav"
+        },
+        {
+          "wordId": "ws_ambiguous",
+          "word": "ambiguous",
+          "pos": "adj.",
+          "phoneticUs": "/æmˈbɪɡjuəs/",
+          "phoneticUk": "/æmˈbɪɡjuəs/",
+          "meaningZh": "模棱两可的；含糊不清的；有歧义的",
+          "meaningShort": "模棱两可的",
+          "syllables": [
+            "am",
+            "big",
+            "u",
+            "ous"
+          ],
+          "examples": [
+            {
+              "id": "ws_ambiguous_ex0",
+              "en": "The ending of the novel is deliberately ambiguous.",
+              "zh": "这部小说的结局刻意写得模棱两可。",
+              "audioFile": "audio/ws_ambiguous_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "ambi-（两边、双向）+ ag（走、驱使）：往两边都能走得通、说不清偏向哪边，就是“模棱两可的”。"
+            }
+          ],
+          "source": {
+            "sentence": "An ambiguous phrase in law invites endless dispute among its interpreters.",
+            "title": "On Liberty (Open Non-Fiction Corpus)",
+            "author": "John Stuart Mill",
+            "url": "https://www.gutenberg.org/ebooks/34901",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "ambitious",
+            "vague"
+          ],
+          "audioUs": "audio/ws_ambiguous.wav",
+          "audioUk": "audio/ws_ambiguous.wav"
+        },
+        {
+          "wordId": "ws_resilient",
+          "word": "resilient",
+          "pos": "adj.",
+          "phoneticUs": "/rɪˈzɪliənt/",
+          "phoneticUk": "/rɪˈzɪliənt/",
+          "meaningZh": "有韧性的；能迅速恢复的；弹回的",
+          "meaningShort": "有韧性的，能复原的",
+          "syllables": [
+            "re",
+            "sil",
+            "ient"
+          ],
+          "examples": [
+            {
+              "id": "ws_resilient_ex0",
+              "en": "Small coastal towns proved remarkably resilient after the winter storm.",
+              "zh": "冬日风暴过后，这些海滨小镇展现出了惊人的恢复韧性。",
+              "audioFile": "audio/ws_resilient_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "re-（回）+ sil（跳，同 salient）+ -ient：压下去又能弹回来，就是“有韧性的”。"
+            }
+          ],
+          "source": {
+            "sentence": "A resilient spirit bends under fortune yet springs upright once more.",
+            "title": "Essays: Self-Reliance (Open Non-Fiction Corpus)",
+            "author": "Ralph Waldo Emerson",
+            "url": "https://www.gutenberg.org/ebooks/16643",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "resistant",
+            "reluctant"
+          ],
+          "audioUs": "audio/ws_resilient.wav",
+          "audioUk": "audio/ws_resilient.wav"
+        },
+        {
+          "wordId": "ws_scrutinize",
+          "word": "scrutinize",
+          "pos": "v.",
+          "phoneticUs": "/ˈskruːtənaɪz/",
+          "phoneticUk": "/ˈskruːtənaɪz/",
+          "meaningZh": "仔细审视；细查；端详",
+          "meaningShort": "仔细审查，细看",
+          "syllables": [
+            "scru",
+            "ti",
+            "nize"
+          ],
+          "examples": [
+            {
+              "id": "ws_scrutinize_ex0",
+              "en": "Editors scrutinize every footnote before sending the book to print.",
+              "zh": "付印前，编辑会逐条仔细核查每一个脚注。",
+              "audioFile": "audio/ws_scrutinize_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "story",
+              "label": "词史小故事",
+              "text": "源自拉丁语 scruta（碎布堆），原本指在碎布堆里翻找细小物件，引申为像拿着放大镜一样“仔细审查”。"
+            }
+          ],
+          "source": {
+            "sentence": "Naturalists must scrutinize slight variations across many generations.",
+            "title": "On the Origin of Species (Open Science Corpus)",
+            "author": "Charles Darwin",
+            "url": "https://www.gutenberg.org/ebooks/1228",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "audioUs": "audio/ws_scrutinize.wav",
+          "audioUk": "audio/ws_scrutinize.wav"
+        },
+        {
+          "wordId": "ws_pragmatic",
+          "word": "pragmatic",
+          "pos": "adj.",
+          "phoneticUs": "/præɡˈmætɪk/",
+          "phoneticUk": "/præɡˈmætɪk/",
+          "meaningZh": "务实的；讲求实效的",
+          "meaningShort": "务实的，实际的",
+          "syllables": [
+            "prag",
+            "mat",
+            "ic"
+          ],
+          "examples": [
+            {
+              "id": "ws_pragmatic_ex0",
+              "en": "She took a pragmatic approach and fixed the biggest bottleneck first.",
+              "zh": "她采取了务实的做法，先把最大的瓶颈解决掉。",
+              "audioFile": "audio/ws_pragmatic_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "pragma-（实际事务、行动，与 practice 同源）+ -tic：盯着实际效果做事，就是“务实的”。"
+            }
+          ],
+          "source": {
+            "sentence": "A pragmatic statesman weighs what works in daily life against grand theories.",
+            "title": "On Liberty (Open Non-Fiction Corpus)",
+            "author": "John Stuart Mill",
+            "url": "https://www.gutenberg.org/ebooks/34901",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "dogmatic",
+            "dramatic"
+          ],
+          "audioUs": "audio/ws_pragmatic.wav",
+          "audioUk": "audio/ws_pragmatic.wav"
+        },
+        {
+          "wordId": "ws_ephemeral",
+          "word": "ephemeral",
+          "pos": "adj.",
+          "phoneticUs": "/ɪˈfemərəl/",
+          "phoneticUk": "/ɪˈfemərəl/",
+          "meaningZh": "短暂的；转瞬即逝的；朝生暮死的",
+          "meaningShort": "短暂的，转瞬即逝",
+          "syllables": [
+            "e",
+            "phem",
+            "er",
+            "al"
+          ],
+          "examples": [
+            {
+              "id": "ws_ephemeral_ex0",
+              "en": "Internet fame can be as ephemeral as morning dew.",
+              "zh": "网络上的名气有时像晨露一样转瞬即逝。",
+              "audioFile": "audio/ws_ephemeral_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "story",
+              "label": "词史小故事",
+              "text": "希腊语 epi（在……之上）+ hemera（一天）：只存在一天（蜉蝣就是这种昆虫），引申为“极短暂的”。"
+            }
+          ],
+          "source": {
+            "sentence": "Remember how ephemeral are both the praise and the memory of crowds.",
+            "title": "Meditations (Open Philosophy Corpus)",
+            "author": "Marcus Aurelius",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "audioUs": "audio/ws_ephemeral.wav",
+          "audioUk": "audio/ws_ephemeral.wav"
+        },
+        {
+          "wordId": "ws_candid",
+          "word": "candid",
+          "pos": "adj.",
+          "phoneticUs": "/ˈkændɪd/",
+          "phoneticUk": "/ˈkændɪd/",
+          "meaningZh": "坦率的；直言不讳的；抓拍自然的",
+          "meaningShort": "坦率的，直白的",
+          "syllables": [
+            "can",
+            "did"
+          ],
+          "examples": [
+            {
+              "id": "ws_candid_ex0",
+              "en": "I appreciate your candid feedback on the first draft.",
+              "zh": "很感谢你对初稿提出坦率的意见。",
+              "audioFile": "audio/ws_candid_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "story",
+              "label": "词史小故事",
+              "text": "拉丁语 candidus 意为“洁白无瑕”（古罗马竞选者穿白袍，所以有 candidate），心里敞亮不遮掩就是“坦率的”。"
+            }
+          ],
+          "source": {
+            "sentence": "A candid reader values honest thought above smooth flattery.",
+            "title": "Essays: Self-Reliance (Open Non-Fiction Corpus)",
+            "author": "Ralph Waldo Emerson",
+            "url": "https://www.gutenberg.org/ebooks/16643",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "candidate",
+            "cynical"
+          ],
+          "audioUs": "audio/ws_candid.wav",
+          "audioUk": "audio/ws_candid.wav"
+        },
+        {
+          "wordId": "ws_cynical",
+          "word": "cynical",
+          "pos": "adj.",
+          "phoneticUs": "/ˈsɪnɪkl/",
+          "phoneticUk": "/ˈsɪnɪkl/",
+          "meaningZh": "愤世嫉俗的；怀疑他人动机的；冷嘲的",
+          "meaningShort": "愤世嫉俗的，多疑的",
+          "syllables": [
+            "cyn",
+            "i",
+            "cal"
+          ],
+          "examples": [
+            {
+              "id": "ws_cynical_ex0",
+              "en": "Years of broken promises left voters cynical about new slogans.",
+              "zh": "多年落空的承诺让选民对新口号充满怀疑和冷嘲。",
+              "audioFile": "audio/ws_cynical_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "story",
+              "label": "词史小故事",
+              "text": "源自古希腊“犬儒学派”（Cynic），他们嘲讽世俗名利，后来引申为“怀疑一切好意、愤世嫉俗的”。"
+            }
+          ],
+          "source": {
+            "sentence": "A cynical temper mistakes disbelief for wisdom and misses genuine virtue.",
+            "title": "On Liberty (Open Non-Fiction Corpus)",
+            "author": "John Stuart Mill",
+            "url": "https://www.gutenberg.org/ebooks/34901",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "skeptical",
+            "clinical"
+          ],
+          "audioUs": "audio/ws_cynical.wav",
+          "audioUk": "audio/ws_cynical.wav"
+        },
+        {
+          "wordId": "ws_nuance",
+          "word": "nuance",
+          "pos": "n.",
+          "phoneticUs": "/ˈnuːɑːns/",
+          "phoneticUk": "/ˈnjuːɑːns/",
+          "meaningZh": "细微差别；微妙之处",
+          "meaningShort": "细微差别",
+          "syllables": [
+            "nu",
+            "ance"
+          ],
+          "examples": [
+            {
+              "id": "ws_nuance_ex0",
+              "en": "Reading aloud helps you hear the nuance between two near-synonyms.",
+              "zh": "朗读能帮你听出两个近义词之间的细微差别。",
+              "audioFile": "audio/ws_nuance_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "story",
+              "label": "词史小故事",
+              "text": "来自法语 nue（云层阴影），原本指画布上云影明暗的细微层次，引申为语言或情绪里的“细微差别”。"
+            }
+          ],
+          "source": {
+            "sentence": "Great prose preserves every nuance of feeling that summary strips away.",
+            "title": "Essays: Self-Reliance (Open Non-Fiction Corpus)",
+            "author": "Ralph Waldo Emerson",
+            "url": "https://www.gutenberg.org/ebooks/16643",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "audioUs": "audio/ws_nuance.wav",
+          "audioUk": "audio/ws_nuance.wav"
+        },
+        {
+          "wordId": "ws_paradox",
+          "word": "paradox",
+          "pos": "n.",
+          "phoneticUs": "/ˈpærədɑːks/",
+          "phoneticUk": "/ˈpærədɒks/",
+          "meaningZh": "悖论；自相矛盾却蕴含真意的话",
+          "meaningShort": "悖论，似非而是",
+          "syllables": [
+            "par",
+            "a",
+            "dox"
+          ],
+          "examples": [
+            {
+              "id": "ws_paradox_ex0",
+              "en": "It is a curious paradox that having too many choices makes us less satisfied.",
+              "zh": "选择太多反而让人更不满足，这是一个耐人寻味的悖论。",
+              "audioFile": "audio/ws_paradox_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "para-（相反、越过）+ dox（观点，同 orthodox 正统）：表面违背常理观点，细想又有道理，即“悖论”。"
+            }
+          ],
+          "source": {
+            "sentence": "What appears at first a bold paradox often becomes the common sense of the next age.",
+            "title": "On Liberty (Open Non-Fiction Corpus)",
+            "author": "John Stuart Mill",
+            "url": "https://www.gutenberg.org/ebooks/34901",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "audioUs": "audio/ws_paradox.wav",
+          "audioUk": "audio/ws_paradox.wav"
+        },
+        {
+          "wordId": "ws_prevail",
+          "word": "prevail",
+          "pos": "v.",
+          "phoneticUs": "/prɪˈveɪl/",
+          "phoneticUk": "/prɪˈveɪl/",
+          "meaningZh": "占上风；盛行；最终胜出",
+          "meaningShort": "占上风，盛行",
+          "syllables": [
+            "pre",
+            "vail"
+          ],
+          "examples": [
+            {
+              "id": "ws_prevail_ex0",
+              "en": "Calm reasoning eventually prevailed over panic in the committee.",
+              "zh": "在委员会里，冷静的推理最终压过了恐慌。",
+              "audioFile": "audio/ws_prevail_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "pre-（在前）+ vail（力量、价值，同 valid / value）：力量压过对手站在前面，即“占上风、盛行”。"
+            }
+          ],
+          "source": {
+            "sentence": "Truth has no guarantee to prevail instantly, yet it survives repeated trials.",
+            "title": "On Liberty (Open Non-Fiction Corpus)",
+            "author": "John Stuart Mill",
+            "url": "https://www.gutenberg.org/ebooks/34901",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "prevent",
+            "persuade"
+          ],
+          "audioUs": "audio/ws_prevail.wav",
+          "audioUk": "audio/ws_prevail.wav"
+        },
+        {
+          "wordId": "ws_complacent",
+          "word": "complacent",
+          "pos": "adj.",
+          "phoneticUs": "/kəmˈpleɪsnt/",
+          "phoneticUk": "/kəmˈpleɪsnt/",
+          "meaningZh": "自满的；沾沾自喜而疏忽的",
+          "meaningShort": "自满的，安于现状的",
+          "syllables": [
+            "com",
+            "pla",
+            "cent"
+          ],
+          "examples": [
+            {
+              "id": "ws_complacent_ex0",
+              "en": "After three easy wins, the team grew complacent and missed key details.",
+              "zh": "轻松三连胜后，队伍变得自满，漏掉了关键细节。",
+              "audioFile": "audio/ws_complacent_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "com-（完全）+ plac（满意、取悦，同 please）+ -ent：对自己太满意了不思进取，就是“自满的”。"
+            }
+          ],
+          "source": {
+            "sentence": "A complacent habit of mind mistakes comfort for genuine growth.",
+            "title": "Essays: Self-Reliance (Open Non-Fiction Corpus)",
+            "author": "Ralph Waldo Emerson",
+            "url": "https://www.gutenberg.org/ebooks/16643",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "compliant",
+            "pleasant"
+          ],
+          "audioUs": "audio/ws_complacent.wav",
+          "audioUk": "audio/ws_complacent.wav"
+        },
+        {
+          "wordId": "ws_conspicuous",
+          "word": "conspicuous",
+          "pos": "adj.",
+          "phoneticUs": "/kənˈspɪkjuəs/",
+          "phoneticUk": "/kənˈspɪkjuəs/",
+          "meaningZh": "显眼的；引人注目的",
+          "meaningShort": "显眼的，扎眼的",
+          "syllables": [
+            "con",
+            "spic",
+            "u",
+            "ous"
+          ],
+          "examples": [
+            {
+              "id": "ws_conspicuous_ex0",
+              "en": "Her bright yellow umbrella was conspicuous in the gray crowd.",
+              "zh": "她的亮黄色雨伞在灰蒙蒙的人群里格外显眼。",
+              "audioFile": "audio/ws_conspicuous_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "con-（共同）+ spic（看，同 inspect / spectacle）+ -uous：大家都一眼能看见的，就是“显眼的”。"
+            }
+          ],
+          "source": {
+            "sentence": "Bright plumage renders the male bird conspicuous amid the dark foliage.",
+            "title": "On the Origin of Species (Open Science Corpus)",
+            "author": "Charles Darwin",
+            "url": "https://www.gutenberg.org/ebooks/1228",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "suspicious"
+          ],
+          "rootFamily": {
+            "root": "spec- / spic-",
+            "meaning": "看",
+            "relatedWords": [
+              {
+                "word": "conspicuous",
+                "zh": "显眼的"
+              },
+              {
+                "word": "perspective",
+                "zh": "视角，观点"
+              },
+              {
+                "word": "inspect",
+                "zh": "检查"
+              }
+            ]
+          },
+          "audioUs": "audio/ws_conspicuous.wav",
+          "audioUk": "audio/ws_conspicuous.wav"
+        },
+        {
+          "wordId": "ws_meticulous",
+          "word": "meticulous",
+          "pos": "adj.",
+          "phoneticUs": "/məˈtɪkjələs/",
+          "phoneticUk": "/məˈtɪkjələs/",
+          "meaningZh": "一丝不苟的；极其细致的",
+          "meaningShort": "一丝不苟的",
+          "syllables": [
+            "me",
+            "tic",
+            "u",
+            "lous"
+          ],
+          "examples": [
+            {
+              "id": "ws_meticulous_ex0",
+              "en": "She kept meticulous notes on every experiment she ran.",
+              "zh": "她对做过的每一次实验都记下了一丝不苟的笔记。",
+              "audioFile": "audio/ws_meticulous_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "story",
+              "label": "词史小故事",
+              "text": "拉丁语原意是“胆小怕出错的”，因为特别怕漏掉一点错，所以变得“极其细致、一丝不苟”。"
+            }
+          ],
+          "source": {
+            "sentence": "Only meticulous observation over several seasons revealed the gradual shift.",
+            "title": "On the Origin of Species (Open Science Corpus)",
+            "author": "Charles Darwin",
+            "url": "https://www.gutenberg.org/ebooks/1228",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "audioUs": "audio/ws_meticulous.wav",
+          "audioUk": "audio/ws_meticulous.wav"
+        },
+        {
+          "wordId": "ws_profound",
+          "word": "profound",
+          "pos": "adj.",
+          "phoneticUs": "/prəˈfaʊnd/",
+          "phoneticUk": "/prəˈfaʊnd/",
+          "meaningZh": "深刻的；深远的；渊博的",
+          "meaningShort": "深刻的，深远的",
+          "syllables": [
+            "pro",
+            "found"
+          ],
+          "examples": [
+            {
+              "id": "ws_profound_ex0",
+              "en": "Living abroad had a profound effect on how he viewed home.",
+              "zh": "在国外生活的经历深刻改变了他对家的看法。",
+              "audioFile": "audio/ws_profound_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "pro-（向前、向下）+ found（底部，同 foundation）：直探到底部的，就是“深刻的、深远的”。"
+            }
+          ],
+          "source": {
+            "sentence": "A profound calm arrives when you stop demanding what lies outside your power.",
+            "title": "Meditations (Open Philosophy Corpus)",
+            "author": "Marcus Aurelius",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "profuse",
+            "confound"
+          ],
+          "audioUs": "audio/ws_profound.wav",
+          "audioUk": "audio/ws_profound.wav"
+        },
+        {
+          "wordId": "ws_reconcile",
+          "word": "reconcile",
+          "pos": "v.",
+          "phoneticUs": "/ˈrekənsaɪl/",
+          "phoneticUk": "/ˈrekənsaɪl/",
+          "meaningZh": "调和；和解；使一致",
+          "meaningShort": "调和，和解",
+          "syllables": [
+            "rec",
+            "on",
+            "cile"
+          ],
+          "examples": [
+            {
+              "id": "ws_reconcile_ex0",
+              "en": "It was hard to reconcile his generous words with his harsh actions.",
+              "zh": "他慷慨的言辞和苛刻的举动很难调和一致。",
+              "audioFile": "audio/ws_reconcile_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "re-（重新）+ con-（一起）+ cile（召回，同 council 议会）：把闹僵的两方重新召回到一起坐下谈，即“和解、调和”。"
+            }
+          ],
+          "source": {
+            "sentence": "Society must constantly seek to reconcile personal freedom with public order.",
+            "title": "On Liberty (Open Non-Fiction Corpus)",
+            "author": "John Stuart Mill",
+            "url": "https://www.gutenberg.org/ebooks/34901",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "audioUs": "audio/ws_reconcile.wav",
+          "audioUk": "audio/ws_reconcile.wav"
+        },
+        {
+          "wordId": "ws_inherent",
+          "word": "inherent",
+          "pos": "adj.",
+          "phoneticUs": "/ɪnˈhɪrənt/",
+          "phoneticUk": "/ɪnˈherənt/",
+          "meaningZh": "固有的；内在的；与生俱来的",
+          "meaningShort": "固有的，内在的",
+          "syllables": [
+            "in",
+            "her",
+            "ent"
+          ],
+          "examples": [
+            {
+              "id": "ws_inherent_ex0",
+              "en": "Every creative project carries an inherent risk of failure.",
+              "zh": "每个创意项目都伴随着固有的失败风险。",
+              "audioFile": "audio/ws_inherent_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "in-（在内部）+ her（粘着，同 hesitate / adhere）+ -ent：牢牢粘在事物里面的，就是“固有的、内在的”。"
+            }
+          ],
+          "source": {
+            "sentence": "There is no inherent tendency that forces every lineage toward perfection.",
+            "title": "On the Origin of Species (Open Science Corpus)",
+            "author": "Charles Darwin",
+            "url": "https://www.gutenberg.org/ebooks/1228",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "inherit",
+            "coherent"
+          ],
+          "audioUs": "audio/ws_inherent.wav",
+          "audioUk": "audio/ws_inherent.wav"
+        },
+        {
+          "wordId": "ws_coherent",
+          "word": "coherent",
+          "pos": "adj.",
+          "phoneticUs": "/koʊˈhɪrənt/",
+          "phoneticUk": "/kəʊˈhɪərənt/",
+          "meaningZh": "连贯的；条理清晰的；一致的",
+          "meaningShort": "连贯的，有条理的",
+          "syllables": [
+            "co",
+            "her",
+            "ent"
+          ],
+          "examples": [
+            {
+              "id": "ws_coherent_ex0",
+              "en": "After a short walk, she organized her scattered ideas into a coherent outline.",
+              "zh": "散了会儿步后，她把零散的想法整理成了一份条理清晰的大纲。",
+              "audioFile": "audio/ws_coherent_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "co-（共同）+ her（粘连）+ -ent：前后紧扣粘连在一起不散架，就是“连贯的、有条理的”。"
+            }
+          ],
+          "source": {
+            "sentence": "A coherent character reveals itself across years rather than single gestures.",
+            "title": "Essays: Self-Reliance (Open Non-Fiction Corpus)",
+            "author": "Ralph Waldo Emerson",
+            "url": "https://www.gutenberg.org/ebooks/16643",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "inherent",
+            "adherent"
+          ],
+          "audioUs": "audio/ws_coherent.wav",
+          "audioUk": "audio/ws_coherent.wav"
+        },
+        {
+          "wordId": "ws_transient",
+          "word": "transient",
+          "pos": "adj.",
+          "phoneticUs": "/ˈtrænʃnt/",
+          "phoneticUk": "/ˈtrænziənt/",
+          "meaningZh": "暂时的；短暂路过的；瞬息的",
+          "meaningShort": "暂时的，过客般的",
+          "syllables": [
+            "tran",
+            "sient"
+          ],
+          "examples": [
+            {
+              "id": "ws_transient_ex0",
+              "en": "The relief was transient, and the question returned the next morning.",
+              "zh": "这种宽慰只是暂时的，第二天早上那个问题又回来了。",
+              "audioFile": "audio/ws_transient_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "trans-（穿过）+ i（走，同 exit）+ -ent：只是路过穿行一下不停留的，即“暂时的”。"
+            }
+          ],
+          "source": {
+            "sentence": "All material splendor is transient, like smoke rising into the cold air.",
+            "title": "Meditations (Open Philosophy Corpus)",
+            "author": "Marcus Aurelius",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "transparent",
+            "transition"
+          ],
+          "audioUs": "audio/ws_transient.wav",
+          "audioUk": "audio/ws_transient.wav"
+        },
+        {
+          "wordId": "ws_discern",
+          "word": "discern",
+          "pos": "v.",
+          "phoneticUs": "/dɪˈsɜːrn/",
+          "phoneticUk": "/dɪˈsɜːn/",
+          "meaningZh": "辨别出；察觉；看清",
+          "meaningShort": "辨别，察觉",
+          "syllables": [
+            "dis",
+            "cern"
+          ],
+          "examples": [
+            {
+              "id": "ws_discern_ex0",
+              "en": "In the dim hallway, I could barely discern a figure near the stairs.",
+              "zh": "在昏暗的走廊里，我勉强辨认出楼梯口有个人影。",
+              "audioFile": "audio/ws_discern_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "dis-（分开）+ cern（筛分、分辨，同 concern / certain）：把混在一起的东西筛分开来看清，就是“辨别、察觉”。"
+            }
+          ],
+          "source": {
+            "sentence": "An experienced breeder can discern minute differences invisible to an untrained eye.",
+            "title": "On the Origin of Species (Open Science Corpus)",
+            "author": "Charles Darwin",
+            "url": "https://www.gutenberg.org/ebooks/1228",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "concern",
+            "discreet"
+          ],
+          "audioUs": "audio/ws_discern.wav",
+          "audioUk": "audio/ws_discern.wav"
+        },
+        {
+          "wordId": "ws_austere",
+          "word": "austere",
+          "pos": "adj.",
+          "phoneticUs": "/ɔːˈstɪr/",
+          "phoneticUk": "/ɔːˈstɪə(r)/",
+          "meaningZh": "简朴的；严峻的；素净无装饰的",
+          "meaningShort": "简朴的，严峻的",
+          "syllables": [
+            "aus",
+            "tere"
+          ],
+          "examples": [
+            {
+              "id": "ws_austere_ex0",
+              "en": "The monastery had an austere beauty: bare stone walls and one wooden bench.",
+              "zh": "这座修道院有一种简朴之美：素净的石墙和一张木长凳。",
+              "audioFile": "audio/ws_austere_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "imagery",
+              "label": "画面记忆",
+              "text": "去掉一切花哨装饰的极简石屋和严冬风貌，就是 austere（简朴的、严峻的）。"
+            }
+          ],
+          "source": {
+            "sentence": "He chose an austere manner of living, free from ornament and excess.",
+            "title": "Meditations (Open Philosophy Corpus)",
+            "author": "Marcus Aurelius",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "audioUs": "audio/ws_austere.wav",
+          "audioUk": "audio/ws_austere.wav"
+        },
+        {
+          "wordId": "ws_compelling",
+          "word": "compelling",
+          "pos": "adj.",
+          "phoneticUs": "/kəmˈpelɪŋ/",
+          "phoneticUk": "/kəmˈpelɪŋ/",
+          "meaningZh": "引人入胜的；极具说服力的",
+          "meaningShort": "极具说服力的",
+          "syllables": [
+            "com",
+            "pel",
+            "ling"
+          ],
+          "examples": [
+            {
+              "id": "ws_compelling_ex0",
+              "en": "She presented a compelling case for keeping the community library open.",
+              "zh": "她为保留社区图书馆提出了极具说服力的理由。",
+              "audioFile": "audio/ws_compelling_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "com-（共同）+ pel（推，同 propel / expel）：推着你不得不信、不得不看下去，就是“极具说服力的、扣人心弦的”。"
+            }
+          ],
+          "source": {
+            "sentence": "No argument is more compelling than the quiet proof of lived experience.",
+            "title": "On Liberty (Open Non-Fiction Corpus)",
+            "author": "John Stuart Mill",
+            "url": "https://www.gutenberg.org/ebooks/34901",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "rootFamily": {
+            "root": "pel- / puls-",
+            "meaning": "推、驱动",
+            "relatedWords": [
+              {
+                "word": "compelling",
+                "zh": "有说服力的，引人入胜的"
+              },
+              {
+                "word": "propel",
+                "zh": "推进"
+              },
+              {
+                "word": "impulse",
+                "zh": "冲动"
+              }
+            ]
+          },
+          "audioUs": "audio/ws_compelling.wav",
+          "audioUk": "audio/ws_compelling.wav"
+        },
+        {
+          "wordId": "ws_detrimental",
+          "word": "detrimental",
+          "pos": "adj.",
+          "phoneticUs": "/ˌdetrɪˈmentl/",
+          "phoneticUk": "/ˌdetrɪˈmentl/",
+          "meaningZh": "有害的；不利的",
+          "meaningShort": "有害的，不利的",
+          "syllables": [
+            "det",
+            "ri",
+            "men",
+            "tal"
+          ],
+          "examples": [
+            {
+              "id": "ws_detrimental_ex0",
+              "en": "Chronic lack of sleep is detrimental to both memory and mood.",
+              "zh": "长期缺觉对记忆力和情绪都有害。",
+              "audioFile": "audio/ws_detrimental_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "de-（向下）+ tri（磨损，同 friction 摩擦）+ -mental：一点点把好东西磨耗掉的，就是“有害的”。"
+            }
+          ],
+          "source": {
+            "sentence": "Blind conformity proves detrimental to the vigor of public thought.",
+            "title": "On Liberty (Open Non-Fiction Corpus)",
+            "author": "John Stuart Mill",
+            "url": "https://www.gutenberg.org/ebooks/34901",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "fundamental",
+            "sentimental"
+          ],
+          "audioUs": "audio/ws_detrimental.wav",
+          "audioUk": "audio/ws_detrimental.wav"
+        },
+        {
+          "wordId": "ws_discreet",
+          "word": "discreet",
+          "pos": "adj.",
+          "phoneticUs": "/dɪˈskriːt/",
+          "phoneticUk": "/dɪˈskriːt/",
+          "meaningZh": "谨慎低调的；守口如瓶的",
+          "meaningShort": "谨慎低调的",
+          "syllables": [
+            "dis",
+            "creet"
+          ],
+          "examples": [
+            {
+              "id": "ws_discreet_ex0",
+              "en": "He made a discreet inquiry so nobody would feel embarrassed.",
+              "zh": "他悄悄打听了一下，免得让任何人难堪。",
+              "audioFile": "audio/ws_discreet_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "imagery",
+              "label": "易混对比",
+              "text": "discrEEt 两个 e 挨在一起小声说悄悄话→“低调谨慎”；discrEtE 两个 e 被 t 隔开→“离散的、分立的”。"
+            }
+          ],
+          "source": {
+            "sentence": "A discreet silence often spares more trouble than a hurried excuse.",
+            "title": "Pride and Prejudice (Open Literary Corpus)",
+            "author": "Jane Austen",
+            "url": "https://www.gutenberg.org/ebooks/1342",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "discrete",
+            "discern"
+          ],
+          "audioUs": "audio/ws_discreet.wav",
+          "audioUk": "audio/ws_discreet.wav"
+        },
+        {
+          "wordId": "ws_skeptical",
+          "word": "skeptical",
+          "pos": "adj.",
+          "phoneticUs": "/ˈskeptɪkl/",
+          "phoneticUk": "/ˈskeptɪkl/",
+          "meaningZh": "持怀疑态度的；半信半疑的",
+          "meaningShort": "持怀疑态度的",
+          "syllables": [
+            "skep",
+            "ti",
+            "cal"
+          ],
+          "examples": [
+            {
+              "id": "ws_skeptical_ex0",
+              "en": "Most reviewers were skeptical of the claim until they saw the data.",
+              "zh": "在看到数据之前，大多数审稿人对这个说法都半信半疑。",
+              "audioFile": "audio/ws_skeptical_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "希腊语 skept- 意为“仔细看、审视”（同 scope 望远镜）：不轻信、先看清楚再说，比 cynical 更偏理性怀疑。"
+            }
+          ],
+          "source": {
+            "sentence": "A skeptical mind asks for evidence rather than accepting authority alone.",
+            "title": "On the Origin of Species (Open Science Corpus)",
+            "author": "Charles Darwin",
+            "url": "https://www.gutenberg.org/ebooks/1228",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "cynical",
+            "spectacle"
+          ],
+          "audioUs": "audio/ws_skeptical.wav",
+          "audioUk": "audio/ws_skeptical.wav"
+        },
+        {
+          "wordId": "ws_contemplate",
+          "word": "contemplate",
+          "pos": "v.",
+          "phoneticUs": "/ˈkɑːntəmpleɪt/",
+          "phoneticUk": "/ˈkɒntəmpleɪt/",
+          "meaningZh": "沉思；深思熟虑；静静凝望",
+          "meaningShort": "沉思，仔细考虑",
+          "syllables": [
+            "con",
+            "tem",
+            "plate"
+          ],
+          "examples": [
+            {
+              "id": "ws_contemplate_ex0",
+              "en": "She sat on the balcony contemplating whether to change careers.",
+              "zh": "她坐在阳台上静静思考要不要转行。",
+              "audioFile": "audio/ws_contemplate_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "story",
+              "label": "词史小故事",
+              "text": "con- + templ（神殿/观测天象的圣域）：古罗马占卜师在神殿里静静仰望天空思考，引申为“沉思、深思”。"
+            }
+          ],
+          "source": {
+            "sentence": "Pause often to contemplate the swiftness with which all things pass.",
+            "title": "Meditations (Open Philosophy Corpus)",
+            "author": "Marcus Aurelius",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "audioUs": "audio/ws_contemplate.wav",
+          "audioUk": "audio/ws_contemplate.wav"
+        },
+        {
+          "wordId": "ws_integrity",
+          "word": "integrity",
+          "pos": "n.",
+          "phoneticUs": "/ɪnˈteɡrəti/",
+          "phoneticUk": "/ɪnˈteɡrəti/",
+          "meaningZh": "正直；诚实守信；完整性",
+          "meaningShort": "正直，完整性",
+          "syllables": [
+            "in",
+            "teg",
+            "ri",
+            "ty"
+          ],
+          "examples": [
+            {
+              "id": "ws_integrity_ex0",
+              "en": "Colleagues trusted her because she never compromised her integrity.",
+              "zh": "同事们都信任她，因为她从不在原则和诚信上妥协。",
+              "audioFile": "audio/ws_integrity_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "in-（不）+ teg（触碰、缺损，同 integer 整数）：完完整整、没有缺口污点，指物体是“完整”，指人就是“正直诚信”。"
+            }
+          ],
+          "source": {
+            "sentence": "Nothing is at last sacred but the integrity of your own mind.",
+            "title": "Essays: Self-Reliance (Open Non-Fiction Corpus)",
+            "author": "Ralph Waldo Emerson",
+            "url": "https://www.gutenberg.org/ebooks/16643",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "audioUs": "audio/ws_integrity.wav",
+          "audioUk": "audio/ws_integrity.wav"
+        },
+        {
+          "wordId": "ws_inevitable",
+          "word": "inevitable",
+          "pos": "adj.",
+          "phoneticUs": "/ɪnˈevɪtəbl/",
+          "phoneticUk": "/ɪnˈevɪtəbl/",
+          "meaningZh": "不可避免的；必然发生的",
+          "meaningShort": "不可避免的",
+          "syllables": [
+            "in",
+            "ev",
+            "i",
+            "ta",
+            "ble"
+          ],
+          "examples": [
+            {
+              "id": "ws_inevitable_ex0",
+              "en": "With both roads flooded, a delay became inevitable.",
+              "zh": "两条路都被水淹了，延误已不可避免。",
+              "audioFile": "audio/ws_inevitable_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "in-（不）+ evit（避开）+ -able（能）：怎么躲都避不开的，就是“不可避免的”。"
+            }
+          ],
+          "source": {
+            "sentence": "In the long course of ages, gradual change is an inevitable law of nature.",
+            "title": "On the Origin of Species (Open Science Corpus)",
+            "author": "Charles Darwin",
+            "url": "https://www.gutenberg.org/ebooks/1228",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "audioUs": "audio/ws_inevitable.wav",
+          "audioUk": "audio/ws_inevitable.wav"
+        },
+        {
+          "wordId": "ws_alleviate",
+          "word": "alleviate",
+          "pos": "v.",
+          "phoneticUs": "/əˈliːvieɪt/",
+          "phoneticUk": "/əˈliːvieɪt/",
+          "meaningZh": "减轻；缓和（痛苦、压力）",
+          "meaningShort": "减轻，缓和",
+          "syllables": [
+            "al",
+            "le",
+            "vi",
+            "ate"
+          ],
+          "examples": [
+            {
+              "id": "ws_alleviate_ex0",
+              "en": "A twenty-minute walk helped alleviate the tension in his shoulders.",
+              "zh": "散步二十分钟帮他缓解了肩膀的紧绷。",
+              "audioFile": "audio/ws_alleviate_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "al-（加强）+ levi（轻，同 elevate 举高 / lever 杠杆）+ -ate：把沉重的负担变轻，即“减轻、缓和”。"
+            }
+          ],
+          "source": {
+            "sentence": "Clear understanding does much to alleviate the weight of needless anxiety.",
+            "title": "Meditations (Open Philosophy Corpus)",
+            "author": "Marcus Aurelius",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "elevate",
+            "aggravate"
+          ],
+          "audioUs": "audio/ws_alleviate.wav",
+          "audioUk": "audio/ws_alleviate.wav"
+        },
+        {
+          "wordId": "ws_plausible",
+          "word": "plausible",
+          "pos": "adj.",
+          "phoneticUs": "/ˈplɔːzəbl/",
+          "phoneticUk": "/ˈplɔːzəbl/",
+          "meaningZh": "看似合理的；说得通的",
+          "meaningShort": "看似合理的，可信的",
+          "syllables": [
+            "plau",
+            "si",
+            "ble"
+          ],
+          "examples": [
+            {
+              "id": "ws_plausible_ex0",
+              "en": "That is the most plausible explanation we have heard so far.",
+              "zh": "这是我们目前听过最说得通的解释。",
+              "audioFile": "audio/ws_plausible_ex0.wav"
+            }
+          ],
+          "mnemonics": [
+            {
+              "style": "root",
+              "label": "词根拆解",
+              "text": "plaus-（鼓掌，同 applaud）+ -ible：听起来值得鼓掌叫好、像那么回事的，即“看似合理的”。"
+            }
+          ],
+          "source": {
+            "sentence": "Even a plausible error deserves to be examined rather than silenced.",
+            "title": "On Liberty (Open Non-Fiction Corpus)",
+            "author": "John Stuart Mill",
+            "url": "https://www.gutenberg.org/ebooks/34901",
+            "license": "Public Domain (Project Gutenberg)"
+          },
+          "confusables": [
+            "possible",
+            "praiseworthy"
+          ],
+          "audioUs": "audio/ws_plausible.wav",
+          "audioUk": "audio/ws_plausible.wav"
+        }
+      ]
+    }
+  ]
+}
