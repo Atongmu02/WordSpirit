@@ -304,4 +304,49 @@ describe('WordSpirit Core Acceptance Suite', () => {
       fs.rmSync(env.tmpDir, { recursive: true, force: true });
     }
   });
+
+  it('includes word + meaning on all 4 choices and logs FSRS Again when clicking "不认识" in blind listening', async () => {
+    const env = createTempService();
+    const svc = await env.open();
+    try {
+      const sess = svc.startSession('original-reading', 'recognition', { maxNewWords: 6 });
+      const recallItems = sess.items.filter((i) => i.kind === 'new_recall');
+      expect(recallItems.length).toBeGreaterThanOrEqual(3);
+
+      // Verify all multiple-choice questions populate revealWord and revealMeaning for all 4 choices
+      for (const item of recallItems) {
+        expect(item.choices).toHaveLength(4);
+        for (const ch of item.choices!) {
+          expect(ch.revealWord).toBeTruthy();
+          expect(ch.revealMeaning).toBeTruthy();
+        }
+      }
+
+      // Simulate clicking "不认识" on an audio_to_meaning blind listening item
+      const audioItem = recallItems.find((i) => i.questionType === 'audio_to_meaning') ?? recallItems[0];
+      const res = svc.submitAnswer({
+        sessionId: sess.sessionId,
+        itemId: audioItem.itemId,
+        wordId: audioItem.wordId,
+        track: 'recognition',
+        userAnswer: '__unknown__',
+        attemptNumber: 1,
+        usedHintLevel: 0,
+        responseMs: 2100,
+        markUnknown: true,
+      });
+
+      expect(res.correct).toBe(false);
+      expect(res.revealAnswer).toBe(true);
+      expect(res.allowRetry).toBe(false);
+      expect(res.fsrsRatingRecorded).toBe('Again');
+
+      const mem = svc.db.getCardMemory(audioItem.wordId, 'recognition');
+      expect(mem).not.toBeNull();
+      expect(mem!.reps).toBe(1);
+    } finally {
+      svc.close();
+      fs.rmSync(env.tmpDir, { recursive: true, force: true });
+    }
+  });
 });

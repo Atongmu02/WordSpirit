@@ -61,14 +61,24 @@ function pickDistractors(
   pool: WordEntry[],
   mode: 'meaning' | 'word',
   count = 3
-): Array<{ value: string; label: string }> {
+): Array<{ value: string; label: string; revealWord: string; revealMeaning: string }> {
   const others = pool.filter((w) => w.wordId !== target.wordId);
   // Deterministic-ish shuffle seeded by word length + random
   const shuffled = [...others].sort(() => Math.random() - 0.5).slice(0, count);
   const options = [target, ...shuffled].map((w) =>
     mode === 'meaning'
-      ? { value: w.wordId, label: `${w.pos} ${w.meaningShort}` }
-      : { value: w.wordId, label: w.word }
+      ? {
+          value: w.wordId,
+          label: `${w.pos} ${w.meaningShort}`,
+          revealWord: w.word,
+          revealMeaning: `${w.pos} ${w.meaningShort}`,
+        }
+      : {
+          value: w.wordId,
+          label: w.word,
+          revealWord: w.word,
+          revealMeaning: `${w.pos} ${w.meaningShort}`,
+        }
   );
   return options.sort(() => Math.random() - 0.5);
 }
@@ -88,7 +98,12 @@ export function buildQuizCardFields(
   questionType: QuestionType
 ): {
   questionType: QuestionType;
-  choices?: Array<{ value: string; label: string }>;
+  choices?: Array<{
+    value: string;
+    label: string;
+    revealWord?: string;
+    revealMeaning?: string;
+  }>;
   clozeSentence?: string;
   maskedWord?: string;
 } {
@@ -395,7 +410,9 @@ export class SessionEngine {
     let isCorrect = false;
     let spellingDiff = undefined;
 
-    if (input.selfAssessed) {
+    if (input.markUnknown) {
+      isCorrect = false;
+    } else if (input.selfAssessed) {
       isCorrect = input.selfAssessed === 'know';
     } else if (isSpellingTrack) {
       isCorrect = normalizeSpelling(input.userAnswer) === normalizeSpelling(word.word);
@@ -489,6 +506,42 @@ export class SessionEngine {
           });
         }
       }
+    } else if (input.markUnknown) {
+      // User explicitly clicked "不认识" (e.g. during blind listening):
+      // Immediately record FSRS 'Again' into memory bank and reveal the word cleanly!
+      if (!alreadyRecordedFsrs) {
+        const existingCard = this.db.getCardMemory(word.wordId, input.track);
+        const { updated, scheduledDays } = scheduleCardReview(
+          existingCard,
+          word.wordId,
+          input.track,
+          'Again',
+          input.responseMs
+        );
+        this.db.upsertCardMemory(updated);
+        fsrsRatingRecorded = 'Again';
+        nextDueIntervalDays = scheduledDays;
+
+        this.db.insertReviewLog({
+          sessionId: input.sessionId,
+          wordId: word.wordId,
+          track: input.track,
+          rating: 'Again',
+          responseMs: input.responseMs,
+          firstTryCorrect: false,
+          usedHintLevel: input.usedHintLevel,
+          outcome: 'wrong_final',
+          sourceType: 'session',
+        });
+
+        if (runtime) {
+          runtime.fsrsRecordedItems.add(input.itemId);
+          runtime.firstTryTotalCount += 1;
+        }
+      }
+      outcome = 'wrong_final';
+      revealAnswer = true;
+      allowRetry = false;
     } else {
       // Wrong answer!
       if (isFirstAttempt && !alreadyRecordedFsrs) {
@@ -557,17 +610,22 @@ export class SessionEngine {
       }
     }
 
-    const feedback = buildInstantFeedback({
-      coachName: settings.coachName,
-      coachIntensity: settings.coachIntensity,
-      outcome,
-      word,
-      track: input.track,
-      scheduledDays: nextDueIntervalDays,
-      pastStruggleCount,
-      spellingDiff,
-      usedHintLevel: input.usedHintLevel,
-    });
+    const feedback = input.markUnknown
+      ? {
+          text: `没关系，已经把 "${word.word}"（${word.meaningShort}）更新进优先复习记忆库啦，先熟悉一下读音和词形。`,
+          tone: 'calm' as const,
+        }
+      : buildInstantFeedback({
+          coachName: settings.coachName,
+          coachIntensity: settings.coachIntensity,
+          outcome,
+          word,
+          track: input.track,
+          scheduledDays: nextDueIntervalDays,
+          pastStruggleCount,
+          spellingDiff,
+          usedHintLevel: input.usedHintLevel,
+        });
 
     return {
       correct: isCorrect,

@@ -140,7 +140,12 @@ export interface SessionCardItem {
   wordId: string;
   stageIndex: number;
   questionType?: QuestionType;
-  choices?: Array<{ value: string; label: string }>;
+  choices?: Array<{
+    value: string;
+    label: string;
+    revealWord?: string;
+    revealMeaning?: string;
+  }>;
   clozeSentence?: string;
   maskedWord?: string;
   deepDive?: DeepDiveContent;
@@ -198,6 +203,7 @@ export interface SubmitAnswerInput {
   usedHintLevel: number; // 0 = none, 1..3
   responseMs: number;
   selfAssessed?: 'know' | 'fuzzy' | 'forgot';
+  markUnknown?: boolean;
 }
 
 export interface SubmitAnswerResult {

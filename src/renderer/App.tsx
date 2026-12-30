@@ -114,7 +114,7 @@ export const App: React.FC = () => {
         action: 'thinking',
         tone: 'warm',
         subtitle: '友善监考中',
-        message: test.proctorOpening,
+        message: '深呼吸，测试不限时，按平时的语感稳稳来就好！',
       });
       setRoute('stage_test');
     } catch (err) {

@@ -103,8 +103,10 @@ export const StageTestView: React.FC<StageTestViewProps> = ({
         onSpiritUpdate({
           action: finalResult.passed ? 'happy' : 'thinking',
           tone: finalResult.passed ? 'celebrate' : 'calm',
-          subtitle: finalResult.passed ? '阶段验收通过！' : '错词复盘',
-          message: finalResult.coachVerdict,
+          subtitle: finalResult.passed ? '验收通过啦！' : '加油复盘',
+          message: finalResult.passed
+            ? '太棒啦！这一阶段的词真的站稳了，为你鼓掌！'
+            : '只差一点点，我陪你把这几个词磨顺，马上重考就能过！',
         });
         setPhase('result');
       } else {

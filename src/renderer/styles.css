@@ -986,6 +986,22 @@ p.body-text {
   flex-shrink: 0;
 }
 
+.choice-main-label {
+  flex: 1;
+}
+
+.choice-reveal-extra {
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  margin-left: auto;
+  padding-left: 12px;
+  font-weight: 500;
+}
+
+.choice-item.correct .choice-reveal-extra {
+  color: var(--ok);
+}
+
 /* Spelling Input */
 .spelling-input-wrap {
   margin-top: 22px;

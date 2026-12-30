@@ -167,11 +167,16 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
     try {
       const res = await api.finishSession(session.sessionId);
       setSummary(res);
+      const cheerLine = res.stageTestReady
+        ? '这阶段 30 个词都见面啦！喝口水，随时可以来挑战阶段验收哦～'
+        : res.firstTryAccuracy >= 0.85
+          ? '今天手感真稳！辛苦啦，好好休息，明天我继续陪你～'
+          : '今天很扎实，漏掉的词我都帮你排好复习节奏啦，明天见！';
       onSpiritUpdate({
-        action: res.highlightWord ? 'happy' : 'idle',
+        action: 'happy',
         tone: 'celebrate',
-        subtitle: res.highlightWord ? `高光词 · ${res.highlightWord}` : '本次故事结算',
-        message: res.storyText,
+        subtitle: '收工啦',
+        message: cheerLine,
       });
       // Optional online Coach TTS for session summary
       if (settings.enableOnlineCoachTts && !settings.muted && res.storyText) {
@@ -268,6 +273,35 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
     },
     [currentItem, currentWord, lastResult, spellingInput, session, attemptNumber, hintLevel, goNextCard, settings.muted, playWord]
   );
+
+  const handleMarkUnknown = useCallback(async () => {
+    if (!currentItem || !currentWord) return;
+    if (lastResult && lastResult.revealAnswer) return;
+
+    const responseMs = Math.max(250, Date.now() - cardShownAtRef.current);
+    const res = await api.submitAnswer({
+      sessionId: session.sessionId,
+      itemId: currentItem.itemId,
+      wordId: currentWord.wordId,
+      track: session.track,
+      userAnswer: '__unknown__',
+      attemptNumber,
+      usedHintLevel: hintLevel,
+      responseMs,
+      markUnknown: true,
+    });
+
+    setLastResult(res);
+    onSpiritUpdate({
+      action: 'thinking',
+      tone: 'calm',
+      subtitle: '已加入重点复习',
+      message: res.coachFeedback,
+    });
+    if (!settings.muted) {
+      void playWord(currentWord, true);
+    }
+  }, [currentItem, currentWord, lastResult, session, attemptNumber, hintLevel, onSpiritUpdate, settings.muted, playWord]);
 
   const handleSpellingHint = useCallback(() => {
     if (!currentWord) return;
@@ -831,6 +865,12 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
                       cls += ' wrong';
                     }
 
+                    const extraText =
+                      lastResult?.revealAnswer &&
+                      (currentItem.questionType === 'context_cloze'
+                        ? ch.revealMeaning
+                        : ch.revealWord);
+
                     return (
                       <button
                         key={ch.value}
@@ -840,10 +880,27 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
                         onClick={() => void handleSubmitChoice(ch.value)}
                       >
                         <span className="choice-key">{idx + 1}</span>
-                        <span>{ch.label}</span>
+                        <span className="choice-main-label">{ch.label}</span>
+                        {extraText && (
+                          <span className="choice-reveal-extra">{extraText}</span>
+                        )}
                       </button>
                     );
                   })}
+
+                  {/* Blind listening "不认识" button -> immediately logs FSRS Again into memory bank */}
+                  {currentItem.questionType === 'audio_to_meaning' &&
+                    !lastResult?.revealAnswer && (
+                      <div style={{ marginTop: 6 }}>
+                        <button
+                          type="button"
+                          className="btn-secondary"
+                          onClick={() => void handleMarkUnknown()}
+                        >
+                          不认识，先看单词并加入重点复习
+                        </button>
+                      </div>
+                    )}
                 </div>
               )
             ) : (
@@ -905,6 +962,16 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
                         音节：<strong>{currentWord.syllables.join(' · ')}</strong>
                       </span>
                     )}
+                    {currentItem.questionType === 'dictation_spell' && (
+                      <button
+                        type="button"
+                        className="icon-btn"
+                        style={{ marginLeft: 'auto' }}
+                        onClick={() => void handleMarkUnknown()}
+                      >
+                        听不出来 / 不认识
+                      </button>
+                    )}
                   </div>
                 )}
               </form>
@@ -913,8 +980,25 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
             {/* Clue Box on First Wrong Attempt (Before Revealing Full Answer) */}
             {lastResult?.allowRetry && lastResult.clueText && (
               <div className="clue-box">
-                <div style={{ fontWeight: 600, marginBottom: 4 }}>
-                  先不直接看答案，借助线索再试一次：
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 10,
+                    marginBottom: 4,
+                  }}
+                >
+                  <span style={{ fontWeight: 600 }}>
+                    先不直接看答案，借助线索再试一次：
+                  </span>
+                  <button
+                    type="button"
+                    className="icon-btn"
+                    onClick={() => void playWord(currentWord, true)}
+                  >
+                    <RotateCcw size={14} /> 慢速听音
+                  </button>
                 </div>
                 <div>{lastResult.clueText}</div>
               </div>
@@ -956,8 +1040,8 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
         )}
       </section>
 
-      {/* Compact Inline Feedback Bar (for accessibility even if Spirit bubble is dismissed) */}
-      {lastResult && (
+      {/* Show bottom text fallback ONLY when Spirit Pet is turned off */}
+      {lastResult && settings.coachIntensity === 'off' && (
         <section
           className={`coach-bar tone-${coachBarTone}`}
           aria-live="polite"
@@ -969,15 +1053,6 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
             </div>
             <p className="coach-text">{lastResult.coachFeedback}</p>
           </div>
-          {lastResult.allowRetry && (
-            <button
-              type="button"
-              className="icon-btn"
-              onClick={() => void playWord(currentWord, true)}
-            >
-              <RotateCcw size={14} /> 慢速听音
-            </button>
-          )}
         </section>
       )}
     </div>
