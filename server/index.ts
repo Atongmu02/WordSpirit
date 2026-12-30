@@ -132,6 +132,22 @@ async function handleRpcMethod(
       return svc.clearAudioCache(String(args[0]));
     case 'resetProgress':
       return svc.resetProgress(String(args[0]), args[1] as never);
+    case 'getSpiritChatHistory':
+      return svc.getSpiritChatHistory();
+    case 'sendSpiritChat':
+      return svc.sendSpiritChat(args[0] as never);
+    case 'clearSpiritChat':
+      return svc.clearSpiritChat();
+    case 'getProfileTraits':
+      return svc.getProfileTraits();
+    case 'addProfileTrait':
+      return svc.addProfileTrait(String(args[0]));
+    case 'deleteProfileTrait':
+      return svc.deleteProfileTrait(Number(args[0]));
+    case 'getPreparedDeepDiveStatus':
+      return svc.getPreparedDeepDiveStatus(String(args[0]), args[1] as never);
+    case 'prepareDeepDiveNow':
+      return svc.prepareDeepDiveNow(String(args[0]), args[1] as never);
     default:
       throw new Error(`Unknown RPC method: ${method}`);
   }

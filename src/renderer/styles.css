@@ -641,6 +641,191 @@ p.body-text {
   image-rendering: -webkit-optimize-contrast;
 }
 
+/* Spirit Multi-Turn Chat Drawer */
+.spirit-chat-drawer {
+  position: fixed;
+  top: 72px;
+  right: 20px;
+  bottom: 20px;
+  width: 376px;
+  max-width: calc(100vw - 24px);
+  z-index: 70;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 44px rgba(22, 27, 25, 0.16);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: bubblePop 180ms var(--ease-out);
+}
+
+.spirit-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+}
+
+.spirit-chat-avatar {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.spirit-chat-prepbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  background: var(--accent-soft);
+  border-bottom: 1px solid var(--accent-border);
+}
+
+.spirit-chat-notice {
+  padding: 8px 14px;
+  background: var(--ok-soft);
+  border-bottom: 1px solid var(--ok-border);
+  font-size: var(--text-sm);
+  color: var(--ok);
+}
+
+.spirit-chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.spirit-chat-empty {
+  padding: 20px 10px;
+  text-align: left;
+}
+
+.chat-msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 88%;
+}
+
+.chat-msg.role-user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.chat-msg.role-assistant {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.chat-msg-ctx {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  margin-bottom: 3px;
+}
+
+.chat-msg-bubble {
+  padding: 10px 13px;
+  border-radius: 12px;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.chat-msg.role-user .chat-msg-bubble {
+  background: var(--accent);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-msg.role-assistant .chat-msg-bubble {
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-subtle);
+  border-bottom-left-radius: 4px;
+}
+
+.spirit-chat-memory-toast {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: var(--ok-soft);
+  border-top: 1px solid var(--ok-border);
+  color: var(--ok);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.spirit-chat-quickbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+}
+
+.spirit-quick-chip {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 140ms var(--ease-out), color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+
+.spirit-quick-chip:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.spirit-chat-inputbar {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.spirit-chat-input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  color: var(--ink-primary);
+}
+
+.spirit-chat-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.memory-trait-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  max-width: 460px;
+}
+
 .coach-gallery-label {
   font-size: var(--text-sm);
   font-weight: 600;

@@ -16,6 +16,7 @@ import { StageTestView } from './views/StageTestView';
 import { LibraryView } from './views/LibraryView';
 import { SettingsView } from './views/SettingsView';
 import { SpiritPet, type SpiritFeedbackPayload } from './components/SpiritPet';
+import { SpiritChatDrawer } from './components/SpiritChatDrawer';
 
 type ActiveRoute = 'home' | 'session' | 'stage_test' | 'library' | 'settings';
 
@@ -26,6 +27,8 @@ export const App: React.FC = () => {
   const [activeTest, setActiveTest] = useState<StageTestSession | null>(null);
   const [wordsMap, setWordsMap] = useState<Record<string, WordEntry>>({});
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [chatOpen, setChatOpen] = useState(false);
+  const [activeStudyWord, setActiveStudyWord] = useState<{ wordId: string; word: string } | null>(null);
   const [spiritFeedback, setSpiritFeedback] = useState<SpiritFeedbackPayload>({
     action: 'idle',
     tone: 'warm',
@@ -126,6 +129,7 @@ export const App: React.FC = () => {
     audioPlayer.stopAll();
     setActiveSession(null);
     setActiveTest(null);
+    setActiveStudyWord(null);
     await loadDashboard();
     setRoute('home');
   };
@@ -254,6 +258,7 @@ export const App: React.FC = () => {
             }
             onToggleMute={() => void handleToggleMute()}
             onSpiritUpdate={pushSpirit}
+            onActiveWordChange={setActiveStudyWord}
           />
         ) : route === 'stage_test' && activeTest ? (
           <StageTestView
@@ -296,12 +301,30 @@ export const App: React.FC = () => {
       </main>
 
       {dashboard && (
-        <SpiritPet
-          spiritName={dashboard.settings.coachName || '林屿'}
-          feedback={spiritFeedback}
-          hidden={dashboard.settings.coachIntensity === 'off'}
-          isTesting={route === 'stage_test'}
-        />
+        <>
+          <SpiritPet
+            spiritName={dashboard.settings.coachName || '林屿'}
+            feedback={spiritFeedback}
+            hidden={dashboard.settings.coachIntensity === 'off'}
+            isTesting={route === 'stage_test'}
+            onOpenChat={() => setChatOpen((o) => !o)}
+          />
+          <SpiritChatDrawer
+            open={chatOpen && route !== 'stage_test'}
+            spiritName={dashboard.settings.coachName || '林屿'}
+            scenarioId={dashboard.activeScenario.scenarioId}
+            scenarioName={dashboard.activeScenario.scenarioName}
+            track={
+              route === 'session' && activeSession
+                ? activeSession.track
+                : dashboard.settings.activeTrack
+            }
+            currentWord={route === 'session' ? activeStudyWord : null}
+            hasApiKey={dashboard.settings.hasApiKey}
+            onClose={() => setChatOpen(false)}
+            onSpiritReact={pushSpirit}
+          />
+        </>
       )}
     </div>
   );

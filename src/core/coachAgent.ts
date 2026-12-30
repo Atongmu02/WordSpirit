@@ -1,7 +1,9 @@
 import type {
   AnswerOutcome,
   CoachStateSnapshot,
+  DeepDiveContent,
   SpellingDiffInfo,
+  SpiritChatMessage,
   Track,
   UserSettings,
   WordEntry,
@@ -221,23 +223,22 @@ export function pickHighlightMoment(moments: SessionMomentEvent[]): {
 }
 
 /**
- * Deep Path: Async OpenAI-compatible Chat Completions call with safe timeout & local fallback.
+ * Deep Path: Async OpenAI-compatible Chat Completions call supporting multi-turn messages.
  */
-export async function callOpenAiChat(
+export async function callOpenAiMessages(
   settings: UserSettings,
   apiKey: string | null,
-  systemPrompt: string,
-  userPrompt: string,
-  timeoutMs = 12000
+  messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>,
+  options?: { timeoutMs?: number; maxTokens?: number; temperature?: number }
 ): Promise<string | null> {
-  if (!apiKey || !settings.llmBaseUrl || settings.coachIntensity === 'off') {
+  if (!apiKey || !settings.llmBaseUrl) {
     return null;
   }
 
   const base = settings.llmBaseUrl.replace(/\/+$/, '');
   const url = `${base}/chat/completions`;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const timer = setTimeout(() => controller.abort(), options?.timeoutMs ?? 15000);
 
   try {
     const res = await fetch(url, {
@@ -248,12 +249,9 @@ export async function callOpenAiChat(
       },
       body: JSON.stringify({
         model: settings.llmModel || 'gpt-4o-mini',
-        temperature: 0.65,
-        max_tokens: 220,
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: userPrompt },
-        ],
+        temperature: options?.temperature ?? 0.65,
+        max_tokens: options?.maxTokens ?? 360,
+        messages,
       }),
       signal: controller.signal,
     });
@@ -271,6 +269,27 @@ export async function callOpenAiChat(
   } finally {
     clearTimeout(timer);
   }
+}
+
+export async function callOpenAiChat(
+  settings: UserSettings,
+  apiKey: string | null,
+  systemPrompt: string,
+  userPrompt: string,
+  timeoutMs = 12000
+): Promise<string | null> {
+  if (settings.coachIntensity === 'off') {
+    return null;
+  }
+  return callOpenAiMessages(
+    settings,
+    apiKey,
+    [
+      { role: 'system', content: systemPrompt },
+      { role: 'user', content: userPrompt },
+    ],
+    { timeoutMs, maxTokens: 240, temperature: 0.65 }
+  );
 }
 
 export async function generateSessionStorySummary(params: {
@@ -314,6 +333,7 @@ export async function generateSessionStorySummary(params: {
     newLearned: params.newWordsLearned,
     firstTryAccuracyPct: Math.round(params.firstTryAccuracy * 100),
     stageTestReady: params.stageTestReady,
+    learnerProfile: params.snapshot.profileTraits,
     keyMoments: compactEvents,
   });
 
@@ -397,4 +417,354 @@ export async function synthesizeCoachOnlineTts(
   } finally {
     clearTimeout(timer);
   }
+}
+
+function extractPreferenceFromUserText(text: string): { key: string; content: string } | null {
+  const trimmed = text.trim();
+  if (trimmed.length < 4 || trimmed.length > 90) return null;
+  if (/(喜欢|偏好|讨厌|不要|别用|多用|帮我用|以后.*用|记住)/.test(trimmed)) {
+    if (/谐音|词根|画面|故事|科幻|电影|职场|学术|例句|简洁|短一点|详细|四级|托福|雅思/.test(trimmed)) {
+      return {
+        key: 'user_style_preference',
+        content: trimmed.replace(/^(记住|请记住|帮我记住)[：:，,\s]*/, ''),
+      };
+    }
+  }
+  return null;
+}
+
+/**
+ * Multi-turn interactive Spirit chat with context injection + offline local fallback.
+ */
+export async function chatWithSpirit(params: {
+  userMessage: string;
+  history: SpiritChatMessage[];
+  snapshot: CoachStateSnapshot;
+  currentWord: WordEntry | null;
+  weakWords: WordEntry[];
+  settings: UserSettings;
+  apiKey: string | null;
+}): Promise<{
+  reply: string;
+  mood: 'idle' | 'happy' | 'thinking';
+  generatedBy: 'llm' | 'local';
+  extractedTrait: { key: string; content: string } | null;
+}> {
+  const { userMessage, history, snapshot, currentWord, weakWords, settings, apiKey } = params;
+  const directPref = extractPreferenceFromUserText(userMessage);
+
+  const buildLocalReply = (): { reply: string; mood: 'idle' | 'happy' | 'thinking' } => {
+    if (directPref) {
+      return {
+        reply: `记进长期记忆啦：「${directPref.content}」。之后为你准备深潜卡和讲解时都会照顾这个偏好～`,
+        mood: 'happy',
+      };
+    }
+    if (currentWord) {
+      if (/易混|区别|对比/.test(userMessage)) {
+        const conf = currentWord.confusables?.join('、');
+        return {
+          reply: conf
+            ? `"${currentWord.word}"（${currentWord.meaningShort}）最容易和 ${conf} 混在一起。记住核心线索：${currentWord.mnemonics[0]?.text ?? currentWord.meaningZh}`
+            : `"${currentWord.word}" 的核心释义是「${currentWord.meaningZh}」，记住音节 ${currentWord.syllables.join(' · ')} 和原句语境就不容易串词。`,
+          mood: 'thinking',
+        };
+      }
+      if (/例句|造句|语境/.test(userMessage)) {
+        const ex = currentWord.examples[0];
+        return {
+          reply: ex
+            ? `给你一条地道例句：${ex.en}\n中文：${ex.zh}\n（在设置页填好模型 API Key 后，我还能按你的兴趣现场编新例句哦～）`
+            : `"${currentWord.word}"：${currentWord.source.sentence}`,
+          mood: 'idle',
+        };
+      }
+      return {
+        reply: `关于 "${currentWord.word}"（${currentWord.pos} ${currentWord.meaningZh}）：\n${currentWord.mnemonics[0]?.label ?? '记忆线索'}：${currentWord.mnemonics[0]?.text ?? ''}\n（当前为离线模式；配置 API Key 后我可以和你自由多轮聊词根、编微故事。）`,
+        mood: 'idle',
+      };
+    }
+    if (/错词|薄弱|复盘|故事/.test(userMessage)) {
+      if (weakWords.length > 0) {
+        const list = weakWords.map((w) => `${w.word}（${w.meaningShort}）`).join('、');
+        return {
+          reply: `最近在「${snapshot.scenarioName}」里卡壳较多的词有：${list}。你可以点上方按钮让我提前把它们做成一张专属深潜对比卡，下次刷词中段就会自动出现！`,
+          mood: 'thinking',
+        };
+      }
+      return {
+        reply: `你最近在「${snapshot.scenarioName}」表现很稳，暂时还没攒下顽固错词，继续保持这个节奏就好！`,
+        mood: 'happy',
+      };
+    }
+    return {
+      reply: `我在听呢！当前位于「${snapshot.scenarioName}」第 ${snapshot.stageIndex} 阶段。你可以让我复盘最近薄弱词，或直接告诉我你喜欢的记忆风格（比如“记住：我喜欢词根拆解”）；配置模型 API Key 后可开启完整自由对话。`,
+      mood: 'idle',
+    };
+  };
+
+  if (!apiKey) {
+    const local = buildLocalReply();
+    return { ...local, generatedBy: 'local', extractedTrait: directPref };
+  }
+
+  const systemPrompt = `你是背单词应用 WordSpirit（词灵）里的 Q 版二次元陪伴精灵「${settings.coachName}」。
+说话风格：温暖、自然、具体、不油腻、不说教，像一起在图书馆自习的贴心伙伴；回复简洁清晰，控制在 140 字以内（除非用户明确要求写一段微故事）。
+禁止提打卡、连胜、金币、排行榜，禁止责怪用户。
+如果用户在消息中明确表达了长期学习偏好（如喜欢词根、讨厌谐音、喜欢科幻例句等），请在回复最后单独加一行：[MEMORY: 用一句简短中文概括该偏好]（没有新偏好时不要输出该标签）。
+
+当前学习上下文：
+- 场景：${snapshot.scenarioName}（${snapshot.track === 'spelling' ? '带拼写轨道' : '不带拼写轨道'}，第 ${snapshot.stageIndex} 阶段）
+- 今日已完成检验：${snapshot.todayCompleted} 次
+- 已知用户长期画像：${snapshot.profileTraits.length > 0 ? snapshot.profileTraits.join('；') : '暂无'}
+- 近期薄弱词：${weakWords.length > 0 ? weakWords.map((w) => `${w.word}(${w.meaningShort})`).join('、') : '暂无'}
+${
+  currentWord
+    ? `- 用户当前正在学习的词：${currentWord.word} ${currentWord.phoneticUs}（${currentWord.pos} ${currentWord.meaningZh}），记忆线索：${currentWord.mnemonics[0]?.text ?? ''}，易混词：${currentWord.confusables?.join(', ') || '无'}`
+    : ''
+}`;
+
+  const messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }> = [
+    { role: 'system', content: systemPrompt },
+    ...history.slice(-10).map((m) => ({ role: m.role, content: m.content })),
+    { role: 'user', content: userMessage },
+  ];
+
+  const rawReply = await callOpenAiMessages(settings, apiKey, messages, {
+    timeoutMs: 15000,
+    maxTokens: 320,
+    temperature: 0.7,
+  });
+
+  if (!rawReply) {
+    const local = buildLocalReply();
+    return { ...local, generatedBy: 'local', extractedTrait: directPref };
+  }
+
+  let cleanReply = rawReply;
+  let extractedTrait = directPref;
+  const memMatch = rawReply.match(/\[MEMORY:\s*([^\]]+)\]/i);
+  if (memMatch) {
+    cleanReply = rawReply.replace(/\[MEMORY:\s*[^\]]+\]/gi, '').trim();
+    extractedTrait = {
+      key: 'user_style_preference',
+      content: memMatch[1].trim(),
+    };
+  }
+
+  const mood: 'idle' | 'happy' | 'thinking' =
+    /太棒|稳了|记下|记住|加油|开心|不错/.test(cleanReply)
+      ? 'happy'
+      : /区别|对比|易混|词根|拆解|注意|拼写/.test(cleanReply)
+        ? 'thinking'
+        : 'idle';
+
+  return {
+    reply: cleanReply,
+    mood,
+    generatedBy: 'llm',
+    extractedTrait,
+  };
+}
+
+/**
+ * Memory Consolidation (Episodic -> Semantic):
+ * Distills durable learner traits from completed session moments into long-term profile memory.
+ */
+export async function consolidateProfileMemory(params: {
+  moments: SessionMomentEvent[];
+  track: Track;
+  scenarioName: string;
+  existingTraits: string[];
+  settings: UserSettings;
+  apiKey: string | null;
+}): Promise<Array<{ key: string; content: string }>> {
+  const { moments, track, scenarioName, existingTraits, settings, apiKey } = params;
+  if (moments.length === 0) return [];
+
+  const nearMissCount = moments.filter((m) => m.outcome === 'near_miss_spelling').length;
+  const selfFixedCount = moments.filter((m) => m.outcome === 'self_corrected').length;
+  const fastCount = moments.filter((m) => m.outcome === 'fast_correct').length;
+
+  const localTraits: Array<{ key: string; content: string }> = [
+    {
+      key: 'active_focus',
+      content: `当前主攻「${scenarioName}」（${track === 'spelling' ? '带拼写' : '认义'}轨道）`,
+    },
+  ];
+  if (nearMissCount >= 2) {
+    localTraits.push({
+      key: 'spelling_pattern',
+      content: '拼写时偶尔会出现差一个字母的笔误，适合结合音节拆分巩固拼写细节',
+    });
+  } else if (selfFixedCount >= 2) {
+    localTraits.push({
+      key: 'learning_strength',
+      content: '善于利用词根/语境线索自我修正，线索引导式记忆效果很好',
+    });
+  } else if (fastCount >= Math.max(3, Math.ceil(moments.length * 0.5))) {
+    localTraits.push({
+      key: 'learning_rhythm',
+      content: '熟悉词反应干脆利落，适合保持略带挑战的新词节奏',
+    });
+  }
+
+  if (!apiKey || settings.coachIntensity === 'off') {
+    return localTraits;
+  }
+
+  const systemPrompt = `你是学习记忆反思模块。请根据本次背单词会话事件和已有画像，提炼 1~2 条简洁、长期有效的学习者特征（每条 ≤32 个中文字）。
+只输出合法 JSON 数组，格式如：[{"key":"learning_pattern","content":"..."}]，不要输出其他任何文字。`;
+
+  const userPrompt = JSON.stringify({
+    scenario: scenarioName,
+    track,
+    existingTraits,
+    sessionSummary: {
+      total: moments.length,
+      fastCorrect: fastCount,
+      selfCorrected: selfFixedCount,
+      nearMissSpelling: nearMissCount,
+      struggleWords: moments
+        .filter((m) => m.outcome !== 'fast_correct' && m.outcome !== 'normal_correct')
+        .slice(0, 6)
+        .map((m) => `${m.word}(${m.outcome})`),
+    },
+  });
+
+  const raw = await callOpenAiMessages(
+    settings,
+    apiKey,
+    [
+      { role: 'system', content: systemPrompt },
+      { role: 'user', content: userPrompt },
+    ],
+    { timeoutMs: 12000, maxTokens: 200, temperature: 0.3 }
+  );
+
+  if (!raw) return localTraits;
+
+  try {
+    const jsonText = raw.replace(/^```json\s*|\s*```$/g, '').trim();
+    const parsed = JSON.parse(jsonText) as Array<{ key?: string; content?: string }>;
+    if (Array.isArray(parsed)) {
+      const cleaned = parsed
+        .filter((x) => x.key && x.content && x.content.trim().length >= 4)
+        .slice(0, 2)
+        .map((x) => ({
+          key: String(x.key).replace(/[^a-z0-9_]/gi, '_').slice(0, 32),
+          content: String(x.content).trim().slice(0, 60),
+        }));
+      if (cleaned.length > 0) return cleaned;
+    }
+  } catch {
+    // Fall back to local traits
+  }
+  return localTraits;
+}
+
+/**
+ * Async Background Pre-Generator for Personalized Deep-Dive Cards:
+ * Builds a tailored contrast/mnemonic card from the user's real weak words + profile traits,
+ * cached in SQLite so the next learning session serves it with 0ms latency!
+ */
+export async function pregeneratePersonalizedDeepDive(params: {
+  weakWords: WordEntry[];
+  profileTraits: string[];
+  scenarioName: string;
+  track: Track;
+  settings: UserSettings;
+  apiKey: string | null;
+}): Promise<{ content: DeepDiveContent; generatedBy: 'llm' | 'local' } | null> {
+  const { weakWords, profileTraits, scenarioName, track, settings, apiKey } = params;
+  if (weakWords.length < 2) return null;
+
+  const picked = weakWords.slice(0, 3);
+  const localCard: DeepDiveContent = {
+    title: `专属错词深潜：把 ${picked.map((w) => w.word).join(' / ')} 一次理顺`,
+    focusType: 'confusables',
+    anchorWord: picked[0].word,
+    summary: `这是词灵根据你最近在「${scenarioName}」里的复习记录提前备好的专属深潜卡，把最容易卡壳的 ${picked.length} 个词摆在一起对比记忆。`,
+    items: picked.map((w) => ({
+      word: w.word,
+      zh: w.meaningShort,
+      note:
+        track === 'spelling'
+          ? `音节拆分：${w.syllables.join(' · ')} ｜ ${w.mnemonics[0]?.text ?? w.meaningZh}`
+          : w.mnemonics[0]?.text ?? w.examples[0]?.en ?? w.meaningZh,
+    })),
+    personalized: true,
+    generatedBy: 'local',
+  };
+
+  if (!apiKey || settings.coachIntensity === 'off') {
+    return { content: localCard, generatedBy: 'local' };
+  }
+
+  const systemPrompt = `你是词灵 WordSpirit 的备课模块。请根据用户的薄弱词和长期画像，生成一张简短精准的「专属深潜对比卡」。
+严格只输出合法 JSON 对象，字段如下：
+{
+  "title": "标题（≤24字）",
+  "focusType": "confusables",
+  "anchorWord": "第一个目标词的英文",
+  "summary": "一段 40~75 字的串讲，点出这组词的区别或共同记法（贴合用户偏好）",
+  "items": [{"word": "英文", "zh": "简短中文义", "note": "一句话点破怎么记住它，不冒充词源"}]
+}`;
+
+  const userPrompt = JSON.stringify({
+    scenario: scenarioName,
+    track: track === 'spelling' ? '带拼写轨道（侧重词形与音节）' : '认义轨道（侧重语境与语义区分）',
+    learnerProfile: profileTraits,
+    weakWords: picked.map((w) => ({
+      word: w.word,
+      pos: w.pos,
+      meaning: w.meaningShort,
+      syllables: w.syllables.join('-'),
+      existingTip: w.mnemonics[0]?.text ?? '',
+    })),
+  });
+
+  const raw = await callOpenAiMessages(
+    settings,
+    apiKey,
+    [
+      { role: 'system', content: systemPrompt },
+      { role: 'user', content: userPrompt },
+    ],
+    { timeoutMs: 14000, maxTokens: 420, temperature: 0.6 }
+  );
+
+  if (!raw) {
+    return { content: localCard, generatedBy: 'local' };
+  }
+
+  try {
+    const jsonText = raw.replace(/^```json\s*|\s*```$/g, '').trim();
+    const parsed = JSON.parse(jsonText) as Partial<DeepDiveContent>;
+    if (
+      parsed.title &&
+      parsed.summary &&
+      Array.isArray(parsed.items) &&
+      parsed.items.length >= 2
+    ) {
+      const validCard: DeepDiveContent = {
+        title: String(parsed.title).slice(0, 40),
+        focusType: parsed.focusType === 'root_family' ? 'root_family' : 'confusables',
+        anchorWord: String(parsed.anchorWord || picked[0].word),
+        summary: String(parsed.summary).slice(0, 180),
+        items: parsed.items.slice(0, 4).map((it) => ({
+          word: String(it.word ?? ''),
+          zh: String(it.zh ?? ''),
+          note: String(it.note ?? ''),
+        })),
+        personalized: true,
+        generatedBy: 'llm',
+      };
+      return { content: validCard, generatedBy: 'llm' };
+    }
+  } catch {
+    // Fallback to local personalized card
+  }
+
+  return { content: localCard, generatedBy: 'local' };
 }

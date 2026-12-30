@@ -157,6 +157,8 @@ export interface DeepDiveContent {
   anchorWord: string;
   summary: string;
   items: Array<{ word: string; zh: string; note: string }>;
+  personalized?: boolean;
+  generatedBy?: 'llm' | 'local';
 }
 
 export interface SessionState {
@@ -340,6 +342,38 @@ export interface CoachStateSnapshot {
   recentDailyNotes: string[];
   recentStruggleWords: string[];
   recentBreakthroughWords: string[];
+  profileTraits: string[];
   daysSinceLastStudy: number;
   flaggedExampleCount: number;
+}
+
+export interface SpiritChatMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  wordContext?: string | null;
+  createdAt: string;
+}
+
+export interface SpiritProfileTrait {
+  id: number;
+  key: string;
+  content: string;
+  source: 'auto_reflection' | 'chat' | 'manual';
+  updatedAt: string;
+}
+
+export interface SpiritChatRequest {
+  message: string;
+  scenarioId: string;
+  track: Track;
+  currentWordId?: string | null;
+}
+
+export interface SpiritChatResponse {
+  reply: string;
+  mood: 'idle' | 'happy' | 'thinking';
+  generatedBy: 'llm' | 'local';
+  newTraitSaved?: string | null;
+  history: SpiritChatMessage[];
 }

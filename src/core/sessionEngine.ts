@@ -23,7 +23,9 @@ import { analyzeSpellingDiff, normalizeSpelling } from './spellingDiff';
 import {
   buildInstantFeedback,
   buildLocalOpeningGreeting,
+  consolidateProfileMemory,
   generateSessionStorySummary,
+  pregeneratePersonalizedDeepDive,
   type SessionMomentEvent,
 } from './coachAgent';
 
@@ -233,6 +235,7 @@ export class SessionEngine {
       recentDailyNotes: this.db.getCoachMemories('daily', 5).map((m) => m.content),
       recentStruggleWords: this.db.getRecentStruggleWords(track, 5),
       recentBreakthroughWords: [],
+      profileTraits: this.db.listProfileTraits(8).map((t) => t.content),
       daysSinceLastStudy,
       flaggedExampleCount: this.db.getFlaggedExampleCount(),
     };
@@ -342,12 +345,16 @@ export class SessionEngine {
       }
 
       // 3. Insert at most ONE Deep-Dive card mid-session (PRD 5.1 step 4)
+      // Prefer an async pre-generated personalized deep-dive card from SQLite if ready (0ms!)
       const sessionWords = items
         .map((it) => this.db.getWordById(it.wordId))
         .filter((w): w is WordEntry => Boolean(w));
-      const deepDive = buildDeepDiveForWords(sessionWords, allScenarioWords);
+      const preparedDeepDive = this.db.consumePreparedDeepDive(scenarioId, track);
+      const deepDive = preparedDeepDive ?? buildDeepDiveForWords(sessionWords, allScenarioWords);
       if (deepDive && items.length >= 4) {
-        const anchor = sessionWords.find((w) => w.word === deepDive.anchorWord) ?? sessionWords[0];
+        const anchor =
+          sessionWords.find((w) => w.word.toLowerCase() === deepDive.anchorWord.toLowerCase()) ??
+          sessionWords[0];
         const insertAt = Math.min(items.length - 1, Math.max(2, Math.floor(items.length * 0.55)));
         items.splice(insertAt, 0, {
           itemId: `deep_dive_${anchor.wordId}`,
@@ -724,7 +731,20 @@ export class SessionEngine {
       { highlightWord: story.highlightWord, track, scenarioId }
     );
 
+    const momentsSnapshot = runtime ? [...runtime.moments] : [];
     this.activeSessions.delete(sessionId);
+
+    // Fire-and-forget async memory consolidation + next-session personalized deep-dive prep
+    // (never blocks session summary screen or card transitions!)
+    void this.runPostSessionReflectionAndPrep({
+      scenarioId,
+      scenarioName: snapshot.scenarioName,
+      track,
+      moments: momentsSnapshot,
+      existingTraits: snapshot.profileTraits,
+      settings,
+      apiKey,
+    });
 
     return {
       sessionId,
@@ -742,5 +762,52 @@ export class SessionEngine {
       stageTestReady,
       generatedBy: story.generatedBy,
     };
+  }
+
+  async runPostSessionReflectionAndPrep(params: {
+    scenarioId: string;
+    scenarioName: string;
+    track: Track;
+    moments: SessionMomentEvent[];
+    existingTraits: string[];
+    settings: UserSettings;
+    apiKey: string | null;
+  }): Promise<void> {
+    try {
+      const newTraits = await consolidateProfileMemory({
+        moments: params.moments,
+        track: params.track,
+        scenarioName: params.scenarioName,
+        existingTraits: params.existingTraits,
+        settings: params.settings,
+        apiKey: params.apiKey,
+      });
+      for (const trait of newTraits) {
+        this.db.upsertProfileTrait(trait.key, trait.content, 'auto_reflection');
+      }
+
+      const weakWords = this.db.getRecentWeakWordEntries(params.scenarioId, params.track, 4);
+      if (weakWords.length >= 2) {
+        const updatedTraits = this.db.listProfileTraits(8).map((t) => t.content);
+        const prepared = await pregeneratePersonalizedDeepDive({
+          weakWords,
+          profileTraits: updatedTraits,
+          scenarioName: params.scenarioName,
+          track: params.track,
+          settings: params.settings,
+          apiKey: params.apiKey,
+        });
+        if (prepared) {
+          this.db.savePreparedDeepDive(
+            params.scenarioId,
+            params.track,
+            prepared.content,
+            prepared.generatedBy
+          );
+        }
+      }
+    } catch {
+      // Background reflection failures must never impact core study flow
+    }
   }
 }

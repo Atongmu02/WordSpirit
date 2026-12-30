@@ -1,8 +1,13 @@
 import type {
   ContentPackManifest,
   DashboardData,
+  DeepDiveContent,
   SessionState,
   SessionSummary,
+  SpiritChatMessage,
+  SpiritChatRequest,
+  SpiritChatResponse,
+  SpiritProfileTrait,
   StageDefinition,
   StageTestAnswerRecord,
   StageTestResult,
@@ -66,6 +71,20 @@ export interface WordSpiritAPI {
   importPackJson(rawJson: string): Promise<ContentPackManifest>;
   clearAudioCache(scenarioId: string): Promise<{ freedBytes: number }>;
   resetProgress(scenarioId: string, track?: Track): Promise<{ ok: true }>;
+  getSpiritChatHistory(): Promise<SpiritChatMessage[]>;
+  sendSpiritChat(req: SpiritChatRequest): Promise<SpiritChatResponse>;
+  clearSpiritChat(): Promise<{ ok: true }>;
+  getProfileTraits(): Promise<SpiritProfileTrait[]>;
+  addProfileTrait(content: string): Promise<SpiritProfileTrait>;
+  deleteProfileTrait(id: number): Promise<{ ok: true }>;
+  getPreparedDeepDiveStatus(
+    scenarioId: string,
+    track: Track
+  ): Promise<{ ready: boolean; title?: string; generatedBy?: 'llm' | 'local' }>;
+  prepareDeepDiveNow(
+    scenarioId: string,
+    track: Track
+  ): Promise<{ prepared: boolean; content?: DeepDiveContent; message: string }>;
   openExternalUrl(url: string): Promise<void>;
 }
 
@@ -107,6 +126,16 @@ export const api: WordSpiritAPI = {
   importPackJson: (rawJson) => callApi('importPackJson', rawJson),
   clearAudioCache: (scenarioId) => callApi('clearAudioCache', scenarioId),
   resetProgress: (scenarioId, track) => callApi('resetProgress', scenarioId, track),
+  getSpiritChatHistory: () => callApi('getSpiritChatHistory'),
+  sendSpiritChat: (req) => callApi('sendSpiritChat', req),
+  clearSpiritChat: () => callApi('clearSpiritChat'),
+  getProfileTraits: () => callApi('getProfileTraits'),
+  addProfileTrait: (content) => callApi('addProfileTrait', content),
+  deleteProfileTrait: (id) => callApi('deleteProfileTrait', id),
+  getPreparedDeepDiveStatus: (scenarioId, track) =>
+    callApi('getPreparedDeepDiveStatus', scenarioId, track),
+  prepareDeepDiveNow: (scenarioId, track) =>
+    callApi('prepareDeepDiveNow', scenarioId, track),
   openExternalUrl: async (url) => {
     window.open(url, '_blank', 'noopener,noreferrer');
   },

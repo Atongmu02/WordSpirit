@@ -15,10 +15,9 @@
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "noFallthroughCasesInSwitch": true,
-    "baseUrl": ".",
     "paths": {
-      "@core/*": ["src/core/*"],
-      "@renderer/*": ["src/renderer/*"]
+      "@core/*": ["./src/core/*"],
+      "@renderer/*": ["./src/renderer/*"]
     }
   },
   "include": ["src", "server", "pipeline", "tests"]

@@ -100,6 +100,7 @@ interface SpiritPetProps {
   feedback: SpiritFeedbackPayload;
   hidden?: boolean;
   isTesting?: boolean;
+  onOpenChat?: () => void;
 }
 
 interface FloatingParticle {
@@ -129,6 +130,7 @@ export const SpiritPet: React.FC<SpiritPetProps> = ({
   feedback,
   hidden = false,
   isTesting = false,
+  onOpenChat,
 }) => {
   const [pos, setPos] = useState<{ x: number; y: number }>(() => {
     try {
@@ -456,17 +458,16 @@ export const SpiritPet: React.FC<SpiritPetProps> = ({
         >
           <Hand size={13} /> 摸头
         </button>
-        <button
-          type="button"
-          className="spirit-dock-btn"
-          onClick={() => {
-            setBubbleOpen(true);
-            handlePoke();
-          }}
-          title="跟词灵聊一句"
-        >
-          <MessageCircle size={13} /> 互动
-        </button>
+        {!isTesting && onOpenChat && (
+          <button
+            type="button"
+            className="spirit-dock-btn"
+            onClick={onOpenChat}
+            title={`打开与 ${spiritName} 的多轮对话`}
+          >
+            <MessageCircle size={13} /> 对话
+          </button>
+        )}
         <button
           type="button"
           className="spirit-dock-btn"

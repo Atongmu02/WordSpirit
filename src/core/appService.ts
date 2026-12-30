@@ -1,10 +1,16 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import type {
   ContentPackManifest,
   DashboardData,
+  DeepDiveContent,
   SessionState,
   SessionSummary,
+  SpiritChatMessage,
+  SpiritChatRequest,
+  SpiritChatResponse,
+  SpiritProfileTrait,
   StageDefinition,
   StageTestAnswerRecord,
   StageTestResult,
@@ -27,6 +33,8 @@ import { SessionEngine } from './sessionEngine';
 import { StageTestEngine } from './stageTestEngine';
 import {
   buildLocalOpeningGreeting,
+  chatWithSpirit,
+  pregeneratePersonalizedDeepDive,
   synthesizeCoachOnlineTts,
   testLlmConnection,
 } from './coachAgent';
@@ -371,6 +379,133 @@ export class WordSpiritService {
   resetProgress(scenarioId: string, track?: Track): { ok: true } {
     this.db.resetLearningProgress(scenarioId, track);
     return { ok: true };
+  }
+
+  // ---- Multi-Turn Spirit Chat & Long-Term Profile Memory ----
+  getSpiritChatHistory(): SpiritChatMessage[] {
+    return this.db.getRecentChatMessages(24);
+  }
+
+  clearSpiritChat(): { ok: true } {
+    this.db.clearChatMessages();
+    return { ok: true };
+  }
+
+  async sendSpiritChat(req: SpiritChatRequest): Promise<SpiritChatResponse> {
+    const cleanText = req.message.trim();
+    if (!cleanText) {
+      throw new Error('消息不能为空');
+    }
+
+    const settings = this.getSettings();
+    const historyBefore = this.db.getRecentChatMessages(16);
+    const snapshot = this.sessionEngine.buildCoachSnapshot(req.scenarioId, req.track);
+    const currentWord = req.currentWordId ? this.db.getWordById(req.currentWordId) : null;
+    const weakWords = this.db.getRecentWeakWordEntries(req.scenarioId, req.track, 5);
+
+    const userMsg: SpiritChatMessage = {
+      id: `chat_u_${crypto.randomUUID().slice(0, 8)}`,
+      role: 'user',
+      content: cleanText,
+      wordContext: currentWord?.word ?? null,
+      createdAt: new Date().toISOString(),
+    };
+    this.db.appendChatMessage(userMsg);
+
+    const result = await chatWithSpirit({
+      userMessage: cleanText,
+      history: historyBefore,
+      snapshot,
+      currentWord,
+      weakWords,
+      settings,
+      apiKey: this.credentials.getApiKey(),
+    });
+
+    let newTraitSaved: string | null = null;
+    if (result.extractedTrait) {
+      this.db.upsertProfileTrait(
+        result.extractedTrait.key,
+        result.extractedTrait.content,
+        'chat'
+      );
+      newTraitSaved = result.extractedTrait.content;
+    }
+
+    const assistantMsg: SpiritChatMessage = {
+      id: `chat_a_${crypto.randomUUID().slice(0, 8)}`,
+      role: 'assistant',
+      content: result.reply,
+      wordContext: currentWord?.word ?? null,
+      createdAt: new Date().toISOString(),
+    };
+    this.db.appendChatMessage(assistantMsg);
+
+    return {
+      reply: result.reply,
+      mood: result.mood,
+      generatedBy: result.generatedBy,
+      newTraitSaved,
+      history: this.db.getRecentChatMessages(24),
+    };
+  }
+
+  getProfileTraits(): SpiritProfileTrait[] {
+    return this.db.listProfileTraits(16);
+  }
+
+  addProfileTrait(content: string): SpiritProfileTrait {
+    const clean = content.trim();
+    if (!clean) throw new Error('记忆内容不能为空');
+    const key = `manual_${crypto.randomUUID().slice(0, 6)}`;
+    return this.db.upsertProfileTrait(key, clean.slice(0, 80), 'manual');
+  }
+
+  deleteProfileTrait(id: number): { ok: true } {
+    this.db.deleteProfileTrait(id);
+    return { ok: true };
+  }
+
+  getPreparedDeepDiveStatus(
+    scenarioId: string,
+    track: Track
+  ): { ready: boolean; title?: string; generatedBy?: 'llm' | 'local' } {
+    const peek = this.db.peekPreparedDeepDive(scenarioId, track);
+    if (!peek) return { ready: false };
+    return { ready: true, title: peek.content.title, generatedBy: peek.generatedBy };
+  }
+
+  async prepareDeepDiveNow(
+    scenarioId: string,
+    track: Track
+  ): Promise<{ prepared: boolean; content?: DeepDiveContent; message: string }> {
+    const settings = this.getSettings();
+    const pack = this.db.getContentPackRecord(scenarioId);
+    const weakWords = this.db.getRecentWeakWordEntries(scenarioId, track, 4);
+    if (weakWords.length < 2) {
+      return {
+        prepared: false,
+        message: '当前薄弱词还不足 2 个，多刷几张词卡后词灵就会为你自动备好专属错词深潜卡！',
+      };
+    }
+    const traits = this.db.listProfileTraits(8).map((t) => t.content);
+    const res = await pregeneratePersonalizedDeepDive({
+      weakWords,
+      profileTraits: traits,
+      scenarioName: pack?.manifest.scenarioName ?? scenarioId,
+      track,
+      settings,
+      apiKey: this.credentials.getApiKey(),
+    });
+    if (!res) {
+      return { prepared: false, message: '暂未生成专属深潜卡。' };
+    }
+    this.db.savePreparedDeepDive(scenarioId, track, res.content, res.generatedBy);
+    return {
+      prepared: true,
+      content: res.content,
+      message: `已提前备好「${res.content.title}」，下次学习会话中段会自动为你呈现！`,
+    };
   }
 
   close(): void {

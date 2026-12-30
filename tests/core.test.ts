@@ -378,4 +378,56 @@ describe('WordSpirit Core Acceptance Suite', () => {
       fs.rmSync(env.tmpDir, { recursive: true, force: true });
     }
   });
+
+  it('supports multi-turn Spirit chat, preference memory consolidation, and async personalized deep-dive prep', async () => {
+    const env = createTempService();
+    const svc = await env.open();
+    try {
+      const stage1 = svc.db.getStageWords('original-reading', 1);
+      // 1. Multi-turn chat extracting & saving a long-term user preference
+      const chatRes = await svc.sendSpiritChat({
+        message: '记住：我喜欢词根拆解，不要谐音梗',
+        scenarioId: 'original-reading',
+        track: 'recognition',
+        currentWordId: stage1[0].wordId,
+      });
+      expect(chatRes.reply.length).toBeGreaterThan(5);
+      expect(chatRes.newTraitSaved).toContain('词根拆解');
+      expect(chatRes.history).toHaveLength(2);
+
+      const traits = svc.getProfileTraits();
+      expect(traits.some((t) => t.content.includes('词根拆解'))).toBe(true);
+
+      // 2. Create 2 weak words -> pre-generate personalized deep-dive -> consumed in next session!
+      const s1 = svc.startSession('original-reading', 'recognition', { maxNewWords: 4 });
+      const recalls = s1.items.filter((i) => i.kind === 'new_recall').slice(0, 2);
+      for (const r of recalls) {
+        svc.submitAnswer({
+          sessionId: s1.sessionId,
+          itemId: r.itemId,
+          wordId: r.wordId,
+          track: 'recognition',
+          userAnswer: '__unknown__',
+          attemptNumber: 1,
+          usedHintLevel: 0,
+          responseMs: 1800,
+          markUnknown: true,
+        });
+      }
+
+      const prep = await svc.prepareDeepDiveNow('original-reading', 'recognition');
+      expect(prep.prepared).toBe(true);
+      expect(prep.content?.personalized).toBe(true);
+      expect(svc.getPreparedDeepDiveStatus('original-reading', 'recognition').ready).toBe(true);
+
+      // Next session consumes that pre-generated personalized deep-dive card with 0ms latency!
+      const s2 = svc.startSession('original-reading', 'recognition', { maxNewWords: 4 });
+      const dd = s2.items.find((i) => i.kind === 'deep_dive');
+      expect(dd?.deepDive?.personalized).toBe(true);
+      expect(svc.getPreparedDeepDiveStatus('original-reading', 'recognition').ready).toBe(false);
+    } finally {
+      svc.close();
+      fs.rmSync(env.tmpDir, { recursive: true, force: true });
+    }
+  });
 });

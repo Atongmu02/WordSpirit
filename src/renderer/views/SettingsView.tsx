@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { Check, KeyRound, PlugZap, Shield } from 'lucide-react';
-import type { ContentPackManifest, UserSettings } from '../../core/types';
+import React, { useEffect, useState } from 'react';
+import { Check, KeyRound, PlugZap, Plus, Shield, Trash2 } from 'lucide-react';
+import type { ContentPackManifest, SpiritProfileTrait, UserSettings } from '../../core/types';
 import { api } from '../api';
 import { SpiritSpriteGallery, type SpiritAction } from '../components/SpiritPet';
 
@@ -23,6 +23,25 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
   const [testResult, setTestResult] = useState<{ ok: boolean; message: string } | null>(null);
   const [testing, setTesting] = useState(false);
+  const [traits, setTraits] = useState<SpiritProfileTrait[]>([]);
+  const [newTraitText, setNewTraitText] = useState('');
+
+  useEffect(() => {
+    void api.getProfileTraits().then(setTraits);
+  }, []);
+
+  const handleAddTrait = async () => {
+    const text = newTraitText.trim();
+    if (!text) return;
+    await api.addProfileTrait(text);
+    setNewTraitText('');
+    setTraits(await api.getProfileTraits());
+  };
+
+  const handleDeleteTrait = async (id: number) => {
+    await api.deleteProfileTrait(id);
+    setTraits((prev) => prev.filter((t) => t.id !== id));
+  };
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -237,6 +256,75 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <option value="quiet">极简确认（仅展示关键间隔收益）</option>
             <option value="off">关闭精灵话术（纯卡片与 FSRS 模式）</option>
           </select>
+        </div>
+
+        {/* Consolidated Long-Term Learner Profile Memory */}
+        <div className="form-row" style={{ borderBottom: 'none', borderTop: '1px solid var(--border-subtle)', paddingTop: 18 }}>
+          <div>
+            <div className="form-label">精灵记住的长期画像</div>
+            <div className="form-help">
+              每次学习结算与对话后自动反思提炼，也可手动补充或删除；会用于定制深潜卡与对话风格。
+            </div>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {traits.length === 0 ? (
+              <div className="muted-sm">
+                暂未记录长期偏好。完成一次学习结算，或在对话中告诉{form.coachName}你的偏好即可自动生成。
+              </div>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {traits.map((tr) => (
+                  <div key={tr.id} className="memory-trait-row">
+                    <div>
+                      <div style={{ fontSize: 'var(--text-sm)', color: 'var(--ink-primary)' }}>
+                        {tr.content}
+                      </div>
+                      <div className="muted-sm" style={{ fontSize: '0.75rem' }}>
+                        来源：
+                        {tr.source === 'auto_reflection'
+                          ? '会话反思提炼'
+                          : tr.source === 'chat'
+                            ? '对话记住'
+                            : '手动添加'}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      className="spirit-bubble-close"
+                      onClick={() => void handleDeleteTrait(tr.id)}
+                      title="遗忘这条记忆"
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div style={{ display: 'flex', gap: 8, maxWidth: 420 }}>
+              <input
+                type="text"
+                className="text-input"
+                placeholder="手动补充偏好，如：喜欢用科幻电影场景造例句…"
+                value={newTraitText}
+                onChange={(e) => setNewTraitText(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    void handleAddTrait();
+                  }
+                }}
+              />
+              <button
+                type="button"
+                className="btn-secondary"
+                style={{ padding: '8px 14px', flexShrink: 0 }}
+                onClick={() => void handleAddTrait()}
+              >
+                <Plus size={15} /> 添加
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 

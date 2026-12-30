@@ -6,6 +6,9 @@ import type {
   CardMemoryState,
   ContentPack,
   ContentPackManifest,
+  DeepDiveContent,
+  SpiritChatMessage,
+  SpiritProfileTrait,
   StageDefinition,
   StageProgress,
   Track,
@@ -199,6 +202,26 @@ CREATE TABLE IF NOT EXISTS flagged_examples (
   word_id TEXT NOT NULL,
   example_id TEXT NOT NULL,
   reason TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS prepared_deep_dives (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  scenario_id TEXT NOT NULL,
+  track TEXT NOT NULL,
+  content_json TEXT NOT NULL,
+  generated_by TEXT NOT NULL,
+  consumed INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_prepared_dd_lookup ON prepared_deep_dives (scenario_id, track, consumed, id);
+
+CREATE TABLE IF NOT EXISTS spirit_chat_messages (
+  id TEXT PRIMARY KEY,
+  role TEXT NOT NULL,
+  content TEXT NOT NULL,
+  word_context TEXT,
   created_at TEXT NOT NULL
 );
 `;
@@ -738,6 +761,19 @@ export class WordSpiritDB {
     return rows.map((r) => r.word);
   }
 
+  getRecentWeakWordEntries(scenarioId: string, track: Track, limit = 4): WordEntry[] {
+    const rows = this.queryAll(
+      `SELECT w.*, MAX(rl.id) AS last_id FROM review_logs rl
+       JOIN words w ON w.word_id = rl.word_id
+       JOIN stage_words sw ON sw.word_id = w.word_id AND sw.scenario_id = ?
+       WHERE rl.track = ? AND (rl.first_try_correct = 0 OR rl.rating IN ('Again', 'Hard'))
+       GROUP BY w.word_id
+       ORDER BY last_id DESC LIMIT ?`,
+      [scenarioId, track, limit]
+    );
+    return rows.map((r) => this.rowToWordEntry(r));
+  }
+
   getWordPastStruggleCount(wordId: string, track: Track): number {
     const row = this.queryOne<{ cnt: number }>(
       `SELECT COUNT(*) AS cnt FROM review_logs
@@ -884,6 +920,189 @@ export class WordSpiritDB {
   getFlaggedExampleCount(): number {
     const row = this.queryOne<{ cnt: number }>(`SELECT COUNT(*) AS cnt FROM flagged_examples`);
     return row ? Number(row.cnt) : 0;
+  }
+
+  // ---- Long-Term Profile Traits (Memory Consolidation) ----
+  upsertProfileTrait(
+    key: string,
+    content: string,
+    source: 'auto_reflection' | 'chat' | 'manual'
+  ): SpiritProfileTrait {
+    const now = new Date().toISOString();
+    const existing = this.queryOne<{ id: number }>(
+      `SELECT id FROM coach_memory WHERE layer = 'profile' AND mem_key = ? LIMIT 1`,
+      [key]
+    );
+    if (existing) {
+      this.execute(
+        `UPDATE coach_memory SET content = ?, meta_json = ?, created_at = ? WHERE id = ?`,
+        [content.trim(), JSON.stringify({ source }), now, existing.id]
+      );
+      this.persist();
+      return { id: Number(existing.id), key, content: content.trim(), source, updatedAt: now };
+    }
+    this.execute(
+      `INSERT INTO coach_memory (layer, mem_key, content, meta_json, created_at)
+       VALUES ('profile', ?, ?, ?, ?)`,
+      [key, content.trim(), JSON.stringify({ source }), now]
+    );
+    const inserted = this.queryOne<{ id: number }>(
+      `SELECT id FROM coach_memory WHERE layer = 'profile' AND mem_key = ? ORDER BY id DESC LIMIT 1`,
+      [key]
+    );
+    this.persist();
+    return {
+      id: Number(inserted?.id ?? 0),
+      key,
+      content: content.trim(),
+      source,
+      updatedAt: now,
+    };
+  }
+
+  listProfileTraits(limit = 12): SpiritProfileTrait[] {
+    const rows = this.queryAll<{
+      id: number;
+      mem_key: string;
+      content: string;
+      meta_json: string | null;
+      created_at: string;
+    }>(
+      `SELECT id, mem_key, content, meta_json, created_at FROM coach_memory
+       WHERE layer = 'profile' ORDER BY created_at DESC LIMIT ?`,
+      [limit]
+    );
+    return rows.map((r) => {
+      let source: SpiritProfileTrait['source'] = 'auto_reflection';
+      if (r.meta_json) {
+        try {
+          const parsed = JSON.parse(r.meta_json) as { source?: SpiritProfileTrait['source'] };
+          if (parsed.source) source = parsed.source;
+        } catch {
+          // ignore
+        }
+      }
+      return {
+        id: Number(r.id),
+        key: r.mem_key,
+        content: r.content,
+        source,
+        updatedAt: r.created_at,
+      };
+    });
+  }
+
+  deleteProfileTrait(id: number): void {
+    this.execute(`DELETE FROM coach_memory WHERE id = ? AND layer = 'profile'`, [id]);
+    this.persist();
+  }
+
+  // ---- Async Pre-Generated Personalized Deep-Dives ----
+  savePreparedDeepDive(
+    scenarioId: string,
+    track: Track,
+    content: DeepDiveContent,
+    generatedBy: 'llm' | 'local'
+  ): void {
+    // Keep only the freshest unconsumed deep-dive per (scenarioId, track)
+    this.execute(
+      `DELETE FROM prepared_deep_dives WHERE scenario_id = ? AND track = ? AND consumed = 0`,
+      [scenarioId, track]
+    );
+    this.execute(
+      `INSERT INTO prepared_deep_dives (scenario_id, track, content_json, generated_by, consumed, created_at)
+       VALUES (?, ?, ?, ?, 0, ?)`,
+      [scenarioId, track, JSON.stringify(content), generatedBy, new Date().toISOString()]
+    );
+    this.persist();
+  }
+
+  peekPreparedDeepDive(
+    scenarioId: string,
+    track: Track
+  ): { content: DeepDiveContent; generatedBy: 'llm' | 'local'; createdAt: string } | null {
+    const row = this.queryOne<{
+      content_json: string;
+      generated_by: string;
+      created_at: string;
+    }>(
+      `SELECT content_json, generated_by, created_at FROM prepared_deep_dives
+       WHERE scenario_id = ? AND track = ? AND consumed = 0
+       ORDER BY id DESC LIMIT 1`,
+      [scenarioId, track]
+    );
+    if (!row) return null;
+    return {
+      content: JSON.parse(row.content_json) as DeepDiveContent,
+      generatedBy: row.generated_by === 'llm' ? 'llm' : 'local',
+      createdAt: row.created_at,
+    };
+  }
+
+  consumePreparedDeepDive(scenarioId: string, track: Track): DeepDiveContent | null {
+    const row = this.queryOne<{
+      id: number;
+      content_json: string;
+      generated_by: string;
+    }>(
+      `SELECT id, content_json, generated_by FROM prepared_deep_dives
+       WHERE scenario_id = ? AND track = ? AND consumed = 0
+       ORDER BY id DESC LIMIT 1`,
+      [scenarioId, track]
+    );
+    if (!row) return null;
+    this.execute(`UPDATE prepared_deep_dives SET consumed = 1 WHERE id = ?`, [row.id]);
+    this.persist();
+    const parsed = JSON.parse(row.content_json) as DeepDiveContent;
+    return {
+      ...parsed,
+      personalized: true,
+      generatedBy: row.generated_by === 'llm' ? 'llm' : 'local',
+    };
+  }
+
+  // ---- Multi-Turn Spirit Chat History ----
+  appendChatMessage(msg: SpiritChatMessage): void {
+    this.execute(
+      `INSERT INTO spirit_chat_messages (id, role, content, word_context, created_at)
+       VALUES (?, ?, ?, ?, ?)`,
+      [msg.id, msg.role, msg.content, msg.wordContext ?? null, msg.createdAt]
+    );
+    // Keep table lean (last 60 messages)
+    this.execute(
+      `DELETE FROM spirit_chat_messages WHERE id NOT IN (
+         SELECT id FROM spirit_chat_messages ORDER BY created_at DESC LIMIT 60
+       )`
+    );
+    this.persist();
+  }
+
+  getRecentChatMessages(limit = 24): SpiritChatMessage[] {
+    const rows = this.queryAll<{
+      id: string;
+      role: string;
+      content: string;
+      word_context: string | null;
+      created_at: string;
+    }>(
+      `SELECT id, role, content, word_context, created_at FROM spirit_chat_messages
+       ORDER BY created_at DESC LIMIT ?`,
+      [limit]
+    );
+    return rows
+      .reverse()
+      .map((r) => ({
+        id: r.id,
+        role: r.role === 'user' ? 'user' : 'assistant',
+        content: r.content,
+        wordContext: r.word_context,
+        createdAt: r.created_at,
+      }));
+  }
+
+  clearChatMessages(): void {
+    this.execute(`DELETE FROM spirit_chat_messages`);
+    this.persist();
   }
 
   /**

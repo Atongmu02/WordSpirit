@@ -35,6 +35,7 @@ interface StudySessionViewProps {
   onGoStageTest: (stageIndex: number) => void;
   onToggleMute: () => void;
   onSpiritUpdate: (payload: Omit<SpiritFeedbackPayload, 'pulseKey'>) => void;
+  onActiveWordChange?: (word: { wordId: string; word: string } | null) => void;
 }
 
 export const StudySessionView: React.FC<StudySessionViewProps> = ({
@@ -45,6 +46,7 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
   onGoStageTest,
   onToggleMute: _onToggleMute,
   onSpiritUpdate,
+  onActiveWordChange,
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [attemptNumber, setAttemptNumber] = useState(1);
@@ -129,7 +131,12 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
     setAudioError(null);
     setMnemonicTab(0);
 
-    if (!currentItem || !currentWord) return;
+    if (!currentItem || !currentWord) {
+      onActiveWordChange?.(null);
+      return;
+    }
+
+    onActiveWordChange?.({ wordId: currentWord.wordId, word: currentWord.word });
 
     // Mark new_intro word as introduced on this track
     if (currentItem.kind === 'new_intro') {
@@ -201,7 +208,12 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
 
   const handleSubmitChoice = useCallback(
     async (value: string, selfAssessed?: 'know' | 'fuzzy' | 'forgot') => {
-      if (!currentItem || !currentWord) return;
+      if (!currentItem || !currentWord) {
+      onActiveWordChange?.(null);
+      return;
+    }
+
+    onActiveWordChange?.({ wordId: currentWord.wordId, word: currentWord.word });
       if (lastResult && lastResult.revealAnswer) return;
 
       const responseMs = Math.max(250, Date.now() - cardShownAtRef.current);
@@ -238,7 +250,12 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
   const handleSubmitSpelling = useCallback(
     async (e?: React.FormEvent) => {
       e?.preventDefault();
-      if (!currentItem || !currentWord) return;
+      if (!currentItem || !currentWord) {
+      onActiveWordChange?.(null);
+      return;
+    }
+
+    onActiveWordChange?.({ wordId: currentWord.wordId, word: currentWord.word });
       if (lastResult && lastResult.revealAnswer) {
         goNextCard();
         return;
@@ -275,7 +292,12 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
   );
 
   const handleMarkUnknown = useCallback(async () => {
-    if (!currentItem || !currentWord) return;
+    if (!currentItem || !currentWord) {
+      onActiveWordChange?.(null);
+      return;
+    }
+
+    onActiveWordChange?.({ wordId: currentWord.wordId, word: currentWord.word });
     if (lastResult && lastResult.revealAnswer) return;
 
     const responseMs = Math.max(250, Date.now() - cardShownAtRef.current);
@@ -495,6 +517,13 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
         {currentItem.kind === 'deep_dive' && currentItem.deepDive ? (
           <div>
             <h2 className="section-title">{currentItem.deepDive.title}</h2>
+            {currentItem.deepDive.personalized && (
+              <p className="muted-sm" style={{ marginTop: 4, color: 'var(--accent)', fontWeight: 600 }}>
+                {currentItem.deepDive.generatedBy === 'llm'
+                  ? '专属深潜 · 词灵结合你的错词与长期画像提前备课'
+                  : '专属深潜 · 根据你近期错词提前整理'}
+              </p>
+            )}
             <p className="body-text" style={{ marginTop: 10 }}>
               {currentItem.deepDive.summary}
             </p>
