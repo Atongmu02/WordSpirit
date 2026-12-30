@@ -1,7 +1,7 @@
 {
   "name": "wordspirit",
   "version": "0.1.0",
-  "description": "WordSpirit - 本地运行、浏览器访问的 AI 教练背单词应用",
+  "description": "WordSpirit - 本地运行、浏览器访问的 AI 精灵背单词应用",
   "private": true,
   "type": "module",
   "scripts": {

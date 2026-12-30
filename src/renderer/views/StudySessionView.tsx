@@ -368,7 +368,7 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
           <p className="muted-sm" style={{ marginTop: 6 }}>
             {summary.track === 'spelling' ? '带拼写 · 产出轨道' : '不带拼写 · 认义轨道'} · 用时{' '}
             {Math.max(1, Math.round(summary.durationSec / 60))} 分钟
-            {summary.generatedBy === 'llm' ? ' · 教练深度总结' : ' · 本地教练总结'}
+            {summary.generatedBy === 'llm' ? ' · 精灵深度总结' : ' · 本地精灵总结'}
           </p>
 
           <div className="coach-bar tone-celebrate" style={{ marginTop: 22 }}>

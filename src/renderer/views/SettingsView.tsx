@@ -180,7 +180,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         <div className="form-row" style={{ borderBottom: 'none' }}>
           <div>
             <div className="form-label">全局静音</div>
-            <div className="form-help">静音时自动显示音标，不播放单词与教练语音</div>
+            <div className="form-help">静音时自动显示音标，不播放单词与精灵语音</div>
           </div>
           <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
             <input
@@ -205,7 +205,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
         <div className="form-row">
           <div>
-            <div className="form-label">教练称呼</div>
+            <div className="form-label">精灵称呼</div>
             <div className="form-help">陪伴式固定人设，默认「林屿」</div>
           </div>
           <input
@@ -220,7 +220,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         <div className="form-row" style={{ borderBottom: 'none' }}>
           <div>
             <div className="form-label">反馈节奏强度</div>
-            <div className="form-help">可随时调安静或关闭教练，绝不干扰卡片节奏</div>
+            <div className="form-help">可随时调安静或关闭精灵，绝不干扰卡片节奏</div>
           </div>
           <select
             className="select-input"
@@ -235,7 +235,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <option value="warm">温暖陪伴（重点时刻给予具体鼓励）</option>
             <option value="balanced">平衡克制（推荐：平时安静，突破时热烈）</option>
             <option value="quiet">极简确认（仅展示关键间隔收益）</option>
-            <option value="off">关闭教练话术（纯卡片与 FSRS 模式）</option>
+            <option value="off">关闭精灵话术（纯卡片与 FSRS 模式）</option>
           </select>
         </div>
       </section>
@@ -246,7 +246,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <h2 className="section-title">模型接口与本地凭据（OpenAI 兼容）</h2>
         </div>
         <p className="muted-sm" style={{ marginTop: 6 }}>
-          用于生成故事化会话结算与深度教练回应；支持 OpenAI、DeepSeek、Moonshot、Gemini 兼容接口或本地 Ollama。API Key 使用本地 AES-256-GCM 加密保存在 <code>data/</code> 目录（也支持环境变量 <code>OPENAI_API_KEY</code>），调用模型时仅发送精简状态快照。
+          用于生成故事化会话结算与深度精灵回应；支持 OpenAI、DeepSeek、Moonshot、Gemini 兼容接口或本地 Ollama。API Key 使用本地 AES-256-GCM 加密保存在 <code>data/</code> 目录（也支持环境变量 <code>OPENAI_API_KEY</code>），调用模型时仅发送精简状态快照。
         </p>
 
         <div className="form-row">
@@ -326,7 +326,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
         <div className="form-row" style={{ borderBottom: 'none' }}>
           <div>
-            <div className="form-label">教练结算在线朗读（可选）</div>
+            <div className="form-label">精灵结算在线朗读（可选）</div>
             <div className="form-help">失败自动降级为纯文字显示，不影响卡片本地发音</div>
           </div>
           <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
@@ -337,7 +337,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 setForm({ ...form, enableOnlineCoachTts: e.target.checked })
               }
             />
-            <span>启用在线教练总结 TTS</span>
+            <span>启用在线精灵总结 TTS</span>
           </label>
         </div>
       </section>

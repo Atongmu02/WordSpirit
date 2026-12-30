@@ -296,7 +296,7 @@ export async function generateSessionStorySummary(params: {
     };
   }
 
-  const systemPrompt = `你是背单词应用 WordSpirit 的陪伴教练「${params.settings.coachName}」。
+  const systemPrompt = `你是背单词应用 WordSpirit 的陪伴精灵「${params.settings.coachName}」。
 风格要求：温暖、克制、真诚、具体；不泛泛夸“真棒”，不提打卡/连胜/金币，不责怪用户，字数控制在 90-130 个中文字符。
 任务：写一段故事化的本次学习结算，只挑今天最值得一提的一个单词瞬间来讲，并自然道别。`;
 
@@ -359,7 +359,7 @@ export async function testLlmConnection(
   }
   return {
     ok: false,
-    message: '无法连接到模型接口，请检查 Base URL、API Key 与模型名称（离线模式下仍可使用本地教练模板继续学习）。',
+    message: '无法连接到模型接口，请检查 Base URL、API Key 与模型名称（离线模式下仍可使用本地精灵模板继续学习）。',
   };
 }
 
