@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Check, KeyRound, PlugZap, Shield } from 'lucide-react';
 import type { ContentPackManifest, UserSettings } from '../../core/types';
 import { api } from '../api';
+import { CoachExpressionGallery } from '../components/CoachCompanion';
 
 interface SettingsViewProps {
   settings: UserSettings;
@@ -191,7 +192,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </section>
 
       <section className="surface-card">
-        <h2 className="section-title">教练人设与陪伴风格</h2>
+        <h2 className="section-title">教练形象与陪伴风格</h2>
+        <p className="muted-sm" style={{ marginTop: 4 }}>
+          {form.coachName}会根据你的答题表现、纠错过程与阶段验收自动切换不同神态。
+        </p>
+        <CoachExpressionGallery coachName={form.coachName || '林屿'} />
 
         <div className="form-row">
           <div>

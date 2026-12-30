@@ -9,6 +9,7 @@ import type {
 } from '../../core/types';
 import { api } from '../api';
 import { audioPlayer } from '../audioPlayer';
+import { CoachCompanion } from '../components/CoachCompanion';
 
 interface StageTestViewProps {
   testSession: StageTestSession;
@@ -118,12 +119,16 @@ export const StageTestView: React.FC<StageTestViewProps> = ({
           {testSession.track === 'spelling' ? '带拼写轨道' : '不带拼写轨道'}）
         </h1>
 
-        <div className="coach-bar tone-warm" style={{ marginTop: 20 }}>
-          <div className="coach-avatar">{settings.coachName.slice(0, 1)}</div>
-          <div className="coach-body">
-            <div className="coach-meta">{settings.coachName} · 友善监考模式</div>
-            <p className="coach-text">{testSession.proctorOpening}</p>
-          </div>
+        <div style={{ marginTop: 20 }}>
+          <CoachCompanion
+            coachName={settings.coachName}
+            mood="proctor"
+            tone="warm"
+            variant="hero"
+            subtitle="友善监考模式"
+            message={testSession.proctorOpening}
+            hidden={settings.coachIntensity === 'off'}
+          />
         </div>
 
         <div className="stats-strip" style={{ marginTop: 24 }}>
@@ -187,15 +192,16 @@ export const StageTestView: React.FC<StageTestViewProps> = ({
           </h1>
         </div>
 
-        <div
-          className={`coach-bar ${result.passed ? 'tone-celebrate' : 'tone-calm'}`}
-          style={{ marginTop: 20 }}
-        >
-          <div className="coach-avatar">{settings.coachName.slice(0, 1)}</div>
-          <div className="coach-body">
-            <div className="coach-meta">{settings.coachName} · 验收结论</div>
-            <p className="coach-text">{result.coachVerdict}</p>
-          </div>
+        <div style={{ marginTop: 20 }}>
+          <CoachCompanion
+            coachName={settings.coachName}
+            mood={result.passed ? 'celebrate' : 'encourage'}
+            tone={result.passed ? 'celebrate' : 'calm'}
+            variant="hero"
+            subtitle={result.passed ? '验收通过' : '错词复盘'}
+            message={result.coachVerdict}
+            hidden={settings.coachIntensity === 'off'}
+          />
         </div>
 
         <div className="stats-strip" style={{ marginTop: 22 }}>
@@ -329,18 +335,32 @@ export const StageTestView: React.FC<StageTestViewProps> = ({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-      <div>
-        <div
-          className="muted-sm tabular-nums"
-          style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}
-        >
-          <span>
-            阶段验收测试 · 第 {qIndex + 1} / {testSession.questions.length} 题（不限时，无提示）
-          </span>
-          <span>{briefAck ?? '友善监考中'}</span>
-        </div>
-        <div className="progress-track">
-          <div className="progress-fill" style={{ width: `${pct}%` }} />
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+        {settings.coachIntensity !== 'off' && (
+          <div
+            className="coach-portrait-frame"
+            style={{ width: 48, height: 48, borderRadius: 10 }}
+          >
+            <img
+              src="/coach/lin-proctor.jpg"
+              alt={`${settings.coachName}（友善监考）`}
+              className="coach-portrait-img"
+            />
+          </div>
+        )}
+        <div style={{ flex: 1 }}>
+          <div
+            className="muted-sm tabular-nums"
+            style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}
+          >
+            <span>
+              阶段验收测试 · 第 {qIndex + 1} / {testSession.questions.length} 题（不限时，无提示）
+            </span>
+            <span>{briefAck ?? `${settings.coachName} · 友善监考中`}</span>
+          </div>
+          <div className="progress-track">
+            <div className="progress-fill" style={{ width: `${pct}%` }} />
+          </div>
         </div>
       </div>
 

@@ -233,7 +233,158 @@ p.body-text {
   color: var(--ink-muted);
 }
 
-/* Coach Presence Bar */
+/* Coach Presence & Anime Companion Stage */
+.coach-companion {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.coach-companion.variant-hero {
+  padding: 20px 24px;
+  gap: 22px;
+}
+
+.coach-companion.variant-compact {
+  padding: 14px 18px;
+  gap: 16px;
+}
+
+.coach-companion.tone-celebrate {
+  background: var(--ok-soft);
+  border-color: var(--ok-border);
+  border-left-color: var(--ok);
+}
+
+.coach-companion.tone-warm {
+  background: var(--bg-surface);
+  border-color: var(--accent-border);
+  border-left-color: var(--accent);
+}
+
+.coach-companion.tone-calm {
+  background: var(--warn-soft);
+  border-color: var(--warn-border);
+  border-left-color: var(--warn);
+}
+
+.coach-portrait-frame {
+  flex-shrink: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  box-shadow: 0 4px 12px rgba(22, 27, 25, 0.08);
+}
+
+.coach-companion.variant-hero .coach-portrait-frame {
+  width: 104px;
+  height: 104px;
+}
+
+.coach-companion.variant-compact .coach-portrait-frame {
+  width: 68px;
+  height: 68px;
+  border-radius: 12px;
+}
+
+.coach-portrait-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  animation: portraitFadeIn 220ms var(--ease-out);
+}
+
+@keyframes portraitFadeIn {
+  from {
+    opacity: 0.65;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.coach-meta-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.coach-name {
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.coach-role-dot {
+  color: var(--ink-muted);
+}
+
+.coach-subtitle {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.coach-footnote {
+  margin: 8px 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.coach-action-slot {
+  flex-shrink: 0;
+}
+
+.coach-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.coach-gallery-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.coach-gallery-thumb {
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+}
+
+.coach-gallery-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.coach-gallery-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
 .coach-bar {
   display: flex;
   align-items: flex-start;
@@ -796,6 +947,19 @@ p.body-text {
   }
   .word-headword {
     font-size: 2rem;
+  }
+  .coach-companion.variant-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px;
+    gap: 14px;
+  }
+  .coach-companion.variant-hero .coach-portrait-frame {
+    width: 84px;
+    height: 84px;
+  }
+  .coach-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

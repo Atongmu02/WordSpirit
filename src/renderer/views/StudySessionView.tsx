@@ -22,6 +22,7 @@ import type {
 } from '../../core/types';
 import { api } from '../api';
 import { audioPlayer } from '../audioPlayer';
+import { CoachCompanion, resolveSessionMood } from '../components/CoachCompanion';
 
 interface StudySessionViewProps {
   session: SessionState;
@@ -313,15 +314,20 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
             {summary.generatedBy === 'llm' ? ' · 教练深度总结' : ' · 本地教练总结'}
           </p>
 
-          <div className="coach-bar tone-celebrate" style={{ marginTop: 22 }}>
-            <div className="coach-avatar">{settings.coachName.slice(0, 1)}</div>
-            <div className="coach-body">
-              <div className="coach-meta">
-                {settings.coachName}
-                {summary.highlightWord ? ` · 今日高光词：${summary.highlightWord}` : ''}
-              </div>
-              <p className="coach-text">{summary.storyText}</p>
-            </div>
+          <div style={{ marginTop: 22 }}>
+            <CoachCompanion
+              coachName={settings.coachName}
+              mood={summary.highlightWord ? 'celebrate' : 'default'}
+              tone="celebrate"
+              variant="hero"
+              subtitle={
+                summary.highlightWord
+                  ? `今日高光词 · ${summary.highlightWord}`
+                  : '本次故事化结算'
+              }
+              message={summary.storyText}
+              hidden={settings.coachIntensity === 'off'}
+            />
           </div>
 
           <div className="stats-strip" style={{ marginTop: 24 }}>
@@ -933,30 +939,32 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
         )}
       </section>
 
-      {/* Non-blocking Instant Coach Feedback Bar (0ms) */}
+      {/* Non-blocking Instant Coach Companion Feedback (0ms) */}
       {coachBarText && (
-        <section
-          className={`coach-bar tone-${coachBarTone}`}
-          aria-live="polite"
-        >
-          <div className="coach-avatar">{settings.coachName.slice(0, 1)}</div>
-          <div className="coach-body">
-            <div className="coach-meta">
-              {settings.coachName}
-              {lastResult?.fsrsRatingRecorded ? ` · FSRS ${lastResult.fsrsRatingRecorded}` : ''}
-            </div>
-            <p className="coach-text">{coachBarText}</p>
-          </div>
-          {lastResult?.allowRetry && (
-            <button
-              type="button"
-              className="icon-btn"
-              onClick={() => void playWord(currentWord, true)}
-            >
-              <RotateCcw size={14} /> 慢速听音
-            </button>
-          )}
-        </section>
+        <CoachCompanion
+          coachName={settings.coachName}
+          mood={resolveSessionMood(coachBarTone, lastResult?.outcome)}
+          tone={coachBarTone}
+          variant="compact"
+          subtitle={
+            lastResult?.fsrsRatingRecorded
+              ? `FSRS ${lastResult.fsrsRatingRecorded}`
+              : '陪练中'
+          }
+          message={coachBarText}
+          hidden={settings.coachIntensity === 'off'}
+          action={
+            lastResult?.allowRetry ? (
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => void playWord(currentWord, true)}
+              >
+                <RotateCcw size={14} /> 慢速听音
+              </button>
+            ) : undefined
+          }
+        />
       )}
     </div>
   );

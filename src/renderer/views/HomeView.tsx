@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, Award, BookOpen, PenTool, Sparkles } from 'lucide-react';
 import type { DashboardData, Track } from '../../core/types';
+import { CoachCompanion } from '../components/CoachCompanion';
 
 interface HomeViewProps {
   dashboard: DashboardData;
@@ -27,23 +28,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-      {/* Coach Lin Opening Bar */}
-      <section className="coach-bar tone-warm" aria-label="教练问候">
-        <div className="coach-avatar" aria-hidden="true">
-          {dashboard.settings.coachName.slice(0, 1)}
-        </div>
-        <div className="coach-body">
-          <div className="coach-meta">
-            {dashboard.settings.coachName} · 词汇教练
-          </div>
-          <p className="coach-text">{dashboard.coachGreeting}</p>
-          {dashboard.recentDailyNote && (
-            <p className="muted-sm" style={{ margin: '6px 0 0' }}>
-              近期记录：{dashboard.recentDailyNote}
-            </p>
-          )}
-        </div>
-      </section>
+      {/* Coach Lin Anime Companion Stage */}
+      <CoachCompanion
+        coachName={dashboard.settings.coachName}
+        mood={activeStats.stageTestUnlocked ? 'celebrate' : 'default'}
+        tone={activeStats.stageTestUnlocked ? 'celebrate' : 'warm'}
+        variant="hero"
+        subtitle={activeStats.stageTestUnlocked ? '阶段验收已就绪' : '词汇陪伴教练'}
+        message={dashboard.coachGreeting}
+        footnote={dashboard.recentDailyNote ? `近期记录：${dashboard.recentDailyNote}` : null}
+        hidden={dashboard.settings.coachIntensity === 'off'}
+      />
 
       {/* Main Study Workspace */}
       <section className="surface-card">
