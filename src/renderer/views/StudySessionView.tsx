@@ -22,7 +22,10 @@ import type {
 } from '../../core/types';
 import { api } from '../api';
 import { audioPlayer } from '../audioPlayer';
-import { CoachCompanion, resolveSessionMood } from '../components/CoachCompanion';
+import {
+  resolveSpiritAction,
+  type SpiritFeedbackPayload,
+} from '../components/SpiritPet';
 
 interface StudySessionViewProps {
   session: SessionState;
@@ -31,6 +34,7 @@ interface StudySessionViewProps {
   onExitHome: () => void;
   onGoStageTest: (stageIndex: number) => void;
   onToggleMute: () => void;
+  onSpiritUpdate: (payload: Omit<SpiritFeedbackPayload, 'pulseKey'>) => void;
 }
 
 export const StudySessionView: React.FC<StudySessionViewProps> = ({
@@ -39,7 +43,8 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
   settings,
   onExitHome,
   onGoStageTest,
-  onToggleMute,
+  onToggleMute: _onToggleMute,
+  onSpiritUpdate,
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [attemptNumber, setAttemptNumber] = useState(1);
@@ -162,6 +167,12 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
     try {
       const res = await api.finishSession(session.sessionId);
       setSummary(res);
+      onSpiritUpdate({
+        action: res.highlightWord ? 'happy' : 'idle',
+        tone: 'celebrate',
+        subtitle: res.highlightWord ? `高光词 · ${res.highlightWord}` : '本次故事结算',
+        message: res.storyText,
+      });
       // Optional online Coach TTS for session summary
       if (settings.enableOnlineCoachTts && !settings.muted && res.storyText) {
         const audioData = await api.getCoachSpeechAudio(res.storyText);
@@ -204,6 +215,12 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
       });
 
       setLastResult(res);
+      onSpiritUpdate({
+        action: resolveSpiritAction(res.coachTone, res.outcome),
+        tone: res.coachTone,
+        subtitle: res.fsrsRatingRecorded ? `FSRS ${res.fsrsRatingRecorded}` : '陪练反馈',
+        message: res.coachFeedback,
+      });
       if (res.allowRetry) {
         setAttemptNumber(2);
       } else if (res.correct && !settings.muted && currentItem.questionType === 'context_cloze') {
@@ -236,6 +253,12 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
       });
 
       setLastResult(res);
+      onSpiritUpdate({
+        action: resolveSpiritAction(res.coachTone, res.outcome),
+        tone: res.coachTone,
+        subtitle: res.fsrsRatingRecorded ? `FSRS ${res.fsrsRatingRecorded}` : '拼写陪练',
+        message: res.coachFeedback,
+      });
       if (res.allowRetry) {
         setAttemptNumber(2);
         setTimeout(() => spellingRef.current?.focus(), 30);
@@ -314,20 +337,14 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
             {summary.generatedBy === 'llm' ? ' · 教练深度总结' : ' · 本地教练总结'}
           </p>
 
-          <div style={{ marginTop: 22 }}>
-            <CoachCompanion
-              coachName={settings.coachName}
-              mood={summary.highlightWord ? 'celebrate' : 'default'}
-              tone="celebrate"
-              variant="hero"
-              subtitle={
-                summary.highlightWord
-                  ? `今日高光词 · ${summary.highlightWord}`
-                  : '本次故事化结算'
-              }
-              message={summary.storyText}
-              hidden={settings.coachIntensity === 'off'}
-            />
+          <div className="coach-bar tone-celebrate" style={{ marginTop: 22 }}>
+            <div className="coach-body">
+              <div className="coach-meta">
+                {settings.coachName}
+                {summary.highlightWord ? ` · 今日高光词：${summary.highlightWord}` : ''}
+              </div>
+              <p className="coach-text">{summary.storyText}</p>
+            </div>
           </div>
 
           <div className="stats-strip" style={{ marginTop: 24 }}>
@@ -939,32 +956,29 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
         )}
       </section>
 
-      {/* Non-blocking Instant Coach Companion Feedback (0ms) */}
-      {coachBarText && (
-        <CoachCompanion
-          coachName={settings.coachName}
-          mood={resolveSessionMood(coachBarTone, lastResult?.outcome)}
-          tone={coachBarTone}
-          variant="compact"
-          subtitle={
-            lastResult?.fsrsRatingRecorded
-              ? `FSRS ${lastResult.fsrsRatingRecorded}`
-              : '陪练中'
-          }
-          message={coachBarText}
-          hidden={settings.coachIntensity === 'off'}
-          action={
-            lastResult?.allowRetry ? (
-              <button
-                type="button"
-                className="icon-btn"
-                onClick={() => void playWord(currentWord, true)}
-              >
-                <RotateCcw size={14} /> 慢速听音
-              </button>
-            ) : undefined
-          }
-        />
+      {/* Compact Inline Feedback Bar (for accessibility even if Spirit bubble is dismissed) */}
+      {lastResult && (
+        <section
+          className={`coach-bar tone-${coachBarTone}`}
+          aria-live="polite"
+        >
+          <div className="coach-body">
+            <div className="coach-meta">
+              {settings.coachName}
+              {lastResult.fsrsRatingRecorded ? ` · FSRS ${lastResult.fsrsRatingRecorded}` : ''}
+            </div>
+            <p className="coach-text">{lastResult.coachFeedback}</p>
+          </div>
+          {lastResult.allowRetry && (
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => void playWord(currentWord, true)}
+            >
+              <RotateCcw size={14} /> 慢速听音
+            </button>
+          )}
+        </section>
       )}
     </div>
   );

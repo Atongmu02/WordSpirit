@@ -2,18 +2,20 @@ import React, { useState } from 'react';
 import { Check, KeyRound, PlugZap, Shield } from 'lucide-react';
 import type { ContentPackManifest, UserSettings } from '../../core/types';
 import { api } from '../api';
-import { CoachExpressionGallery } from '../components/CoachCompanion';
+import { SpiritSpriteGallery, type SpiritAction } from '../components/SpiritPet';
 
 interface SettingsViewProps {
   settings: UserSettings;
   scenarios: ContentPackManifest[];
   onSaved: (updated: UserSettings) => void;
+  onSpiritPreview?: (action: SpiritAction, line: string) => void;
 }
 
 export const SettingsView: React.FC<SettingsViewProps> = ({
   settings,
   scenarios,
   onSaved,
+  onSpiritPreview,
 }) => {
   const [form, setForm] = useState<UserSettings>({ ...settings });
   const [apiKeyInput, setApiKeyInput] = useState('');
@@ -192,11 +194,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </section>
 
       <section className="surface-card">
-        <h2 className="section-title">教练形象与陪伴风格</h2>
+        <h2 className="section-title">词灵精灵形象与陪伴风格</h2>
         <p className="muted-sm" style={{ marginTop: 4 }}>
-          {form.coachName}会根据你的答题表现、纠错过程与阶段验收自动切换不同神态。
+          {form.coachName}会以 VPet 浮动桌宠形式陪伴在页面角落：支持拖拽位置、拍头摸头杀与实时气泡反馈。点击下方任意状态即可让右下角词灵现场演示动作。
         </p>
-        <CoachExpressionGallery coachName={form.coachName || '林屿'} />
+        <SpiritSpriteGallery
+          spiritName={form.coachName || '林屿'}
+          onPreviewAction={onSpiritPreview}
+        />
 
         <div className="form-row">
           <div>

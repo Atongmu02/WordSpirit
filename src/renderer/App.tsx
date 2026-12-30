@@ -15,6 +15,7 @@ import { StudySessionView } from './views/StudySessionView';
 import { StageTestView } from './views/StageTestView';
 import { LibraryView } from './views/LibraryView';
 import { SettingsView } from './views/SettingsView';
+import { SpiritPet, type SpiritFeedbackPayload } from './components/SpiritPet';
 
 type ActiveRoute = 'home' | 'session' | 'stage_test' | 'library' | 'settings';
 
@@ -25,6 +26,17 @@ export const App: React.FC = () => {
   const [activeTest, setActiveTest] = useState<StageTestSession | null>(null);
   const [wordsMap, setWordsMap] = useState<Record<string, WordEntry>>({});
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [spiritFeedback, setSpiritFeedback] = useState<SpiritFeedbackPayload>({
+    action: 'idle',
+    tone: 'warm',
+    subtitle: '词灵陪练',
+    message: '准备好了吗？点我摸摸头，或者直接开始今天的第一张词卡吧！',
+    pulseKey: 0,
+  });
+
+  const pushSpirit = useCallback((next: Omit<SpiritFeedbackPayload, 'pulseKey'>) => {
+    setSpiritFeedback({ ...next, pulseKey: Date.now() });
+  }, []);
 
   const loadDashboard = useCallback(async () => {
     try {
@@ -32,6 +44,15 @@ export const App: React.FC = () => {
       const data = await api.getDashboard();
       setDashboard(data);
       audioPlayer.setMuted(data.settings.muted);
+      const activeStats =
+        data.settings.activeTrack === 'spelling' ? data.spelling : data.recognition;
+      setSpiritFeedback({
+        action: activeStats.stageTestUnlocked ? 'happy' : 'idle',
+        tone: activeStats.stageTestUnlocked ? 'celebrate' : 'warm',
+        subtitle: activeStats.stageTestUnlocked ? '阶段测试已就绪' : '词汇陪伴精灵',
+        message: data.coachGreeting,
+        pulseKey: Date.now(),
+      });
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : '加载本地数据失败');
     }
@@ -70,6 +91,12 @@ export const App: React.FC = () => {
     const map = await api.getWordsByIds(ids);
     setWordsMap(map);
     setActiveSession(session);
+    pushSpirit({
+      action: 'idle',
+      tone: 'warm',
+      subtitle: '卡片流陪练中',
+      message: session.openingMessage,
+    });
     setRoute('session');
   };
 
@@ -83,6 +110,12 @@ export const App: React.FC = () => {
       const map = await api.getWordsByIds(ids);
       setWordsMap(map);
       setActiveTest(test);
+      pushSpirit({
+        action: 'thinking',
+        tone: 'warm',
+        subtitle: '友善监考中',
+        message: test.proctorOpening,
+      });
       setRoute('stage_test');
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : '无法开启阶段测试');
@@ -205,6 +238,7 @@ export const App: React.FC = () => {
               void handleStartStageTest(activeSession.track, stageIdx)
             }
             onToggleMute={() => void handleToggleMute()}
+            onSpiritUpdate={pushSpirit}
           />
         ) : route === 'stage_test' && activeTest ? (
           <StageTestView
@@ -220,6 +254,7 @@ export const App: React.FC = () => {
             onRetakeImmediately={() =>
               void handleStartStageTest(activeTest.track, activeTest.stageIndex)
             }
+            onSpiritUpdate={pushSpirit}
           />
         ) : route === 'library' ? (
           <LibraryView
@@ -233,9 +268,26 @@ export const App: React.FC = () => {
             settings={dashboard.settings}
             scenarios={dashboard.scenarios}
             onSaved={(u) => void handleSettingsSaved(u)}
+            onSpiritPreview={(action, line) =>
+              pushSpirit({
+                action,
+                tone: action === 'happy' || action === 'pat' ? 'celebrate' : 'warm',
+                subtitle: '动作预览',
+                message: line,
+              })
+            }
           />
         )}
       </main>
+
+      {dashboard && (
+        <SpiritPet
+          spiritName={dashboard.settings.coachName || '林屿'}
+          feedback={spiritFeedback}
+          hidden={dashboard.settings.coachIntensity === 'off'}
+          isTesting={route === 'stage_test'}
+        />
+      )}
     </div>
   );
 };

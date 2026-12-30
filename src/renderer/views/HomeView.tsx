@@ -1,7 +1,6 @@
 import React from 'react';
 import { ArrowRight, Award, BookOpen, PenTool, Sparkles } from 'lucide-react';
 import type { DashboardData, Track } from '../../core/types';
-import { CoachCompanion } from '../components/CoachCompanion';
 
 interface HomeViewProps {
   dashboard: DashboardData;
@@ -28,17 +27,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-      {/* Coach Lin Anime Companion Stage */}
-      <CoachCompanion
-        coachName={dashboard.settings.coachName}
-        mood={activeStats.stageTestUnlocked ? 'celebrate' : 'default'}
-        tone={activeStats.stageTestUnlocked ? 'celebrate' : 'warm'}
-        variant="hero"
-        subtitle={activeStats.stageTestUnlocked ? '阶段验收已就绪' : '词汇陪伴教练'}
-        message={dashboard.coachGreeting}
-        footnote={dashboard.recentDailyNote ? `近期记录：${dashboard.recentDailyNote}` : null}
-        hidden={dashboard.settings.coachIntensity === 'off'}
-      />
+      {/* Recent Cross-Day Note (Spirit speaks the live greeting right on screen!) */}
+      {dashboard.recentDailyNote && (
+        <div className="muted-sm" style={{ padding: '0 4px' }}>
+          近期记忆轨迹：{dashboard.recentDailyNote}
+        </div>
+      )}
 
       {/* Main Study Workspace */}
       <section className="surface-card">
